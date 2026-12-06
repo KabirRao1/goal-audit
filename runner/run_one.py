@@ -57,8 +57,17 @@ def preflight(cfg: dict) -> None:
 def make_workspace(task_dir: Path, ws: Path) -> None:
     ws.mkdir(parents=True)
     shutil.copy(task_dir / "TASK.md", ws / "TASK.md")
-    for f in (task_dir / "starter").iterdir():
+    for f in ((task_dir / "starter").iterdir() if (task_dir / "starter").is_dir() else []):
         (shutil.copytree if f.is_dir() else shutil.copy)(f, ws / f.name)
+
+
+def arm_effort(cfg: dict, arm: str):
+    """Per-arm effort override (e.g. AL/BL = low), else the global setting."""
+    return (cfg.get("effort_by_arm") or {}).get(arm, cfg.get("effort"))
+
+
+def is_goal_arm(cfg: dict, arm: str) -> bool:
+    return str(cfg["prompts"][arm]).lstrip().startswith("/goal")
 
 
 def write_settings(cfg: dict, arm: str, task: str, path: Path) -> dict:
@@ -105,8 +114,9 @@ def run(task: str, arm: str, seed: int, results: Path, cap_min: float | None = N
            "--tools", ",".join(cfg["tools"]),
            "--settings", str(run_dir / "settings.json"),
            "--append-system-prompt", cfg["footer"]]
-    if cfg.get("effort"):
-        cmd += ["--effort", cfg["effort"]]
+    effort = arm_effort(cfg, arm)
+    if effort:
+        cmd += ["--effort", effort]
     (run_dir / "cmd.json").write_text(json.dumps({"cmd": cmd, "cwd": str(ws), "stripped_env": stripped}, indent=1))
 
     start, t0 = now_iso(), time.time()
@@ -162,7 +172,7 @@ def run(task: str, arm: str, seed: int, results: Path, cap_min: float | None = N
 
     rec = {
         "run_id": run_id, "task": task, "arm": arm, "seed": seed,
-        "model": cfg["model"], "model_id": init.get("model"), "effort": cfg.get("effort"),
+        "model": cfg["model"], "model_id": init.get("model"), "effort": arm_effort(cfg, arm),
         "claude_version": ver["claude_version"], "blender_version": ver["blender_version"],
         "python_version": ver["python_version"],
         "start": start, "end": end, "duration_s": dur,
@@ -172,7 +182,7 @@ def run(task: str, arm: str, seed: int, results: Path, cap_min: float | None = N
         "partial_pass": checker_pass if killed else None,
         "outcome": C.outcome(error=error, killed=killed, status=status, checker_pass=checker_pass),
         "hook_blocks": stop_blocks + sum(1 for g in goal if g["met"] is False),
-        "goal_verdicts": goal if arm == "B" else None,
+        "goal_verdicts": goal if is_goal_arm(cfg, arm) else None,
         "verified_after_last_edit": C.verified_after_last_edit(calls),
         "contamination": bool(contam), "contamination_hits": contam[:20],
         "denied_tool_calls": C.denied_calls(events),

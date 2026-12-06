@@ -11,6 +11,7 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
+EPS = 1e-6  # float32 slack: Blender stores coordinates in single precision
 LIB = Path(__file__).resolve().parent
 REPO = LIB.parent.parent
 
@@ -36,6 +37,10 @@ class Failures:
         return ok
 
     def finish(self) -> None:
+        try:  # never crash on a console that can't encode a character
+            sys.stdout.reconfigure(errors="backslashreplace")
+        except (AttributeError, ValueError):
+            pass
         for _, line in sorted(self.lines, key=lambda t: t[0]):
             print(line)
         sys.exit(1 if self.lines else 0)
@@ -87,7 +92,7 @@ def union(objs: list[dict]) -> dict:
 
 
 def within(v: float, target: float, tol: float) -> bool:
-    return abs(v - target) <= tol + 1e-9
+    return abs(v - target) <= tol + EPS
 
 
 def f3(v) -> str:

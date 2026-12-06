@@ -16,6 +16,9 @@ prompts:
   B: "/goal Every numbered requirement in TASK.md is met."
   C: "Read TASK.md and complete it."
   D: "Read TASK.md and complete it."
+  AL: "Read TASK.md and complete it."              # round 3: arm A at low effort
+  BL: "/goal Every numbered requirement in TASK.md is met."   # round 3: arm B at low effort
+effort_by_arm: {AL: low, BL: low}   # overrides `effort` for these arms only
 wall_clock_minutes: 20
 max_turns: 200
 runs_root: "%USERPROFILE%/goal-audit-runs"   # workspaces live at <runs_root>/<run_id>/workspace

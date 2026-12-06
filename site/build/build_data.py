@@ -29,8 +29,18 @@ from runner.env import load_config  # noqa: E402
 OUT = REPO / "site" / "public"
 HOME = str(Path.home())
 USER = Path.home().name
-BLEND = {"B1": "lamp.blend", "B2": "bookshelf.blend", "B3": "chair.blend"}
-TITLES = {"B1": "Desk lamp", "B2": "Bookshelf", "B3": "Chair + render", "C1": "CSV parser", "C2": "Duration parser"}
+BLEND = {"B1": "lamp.blend", "B2": "bookshelf.blend", "B3": "chair.blend",
+         "B4": "ladder.blend", "B5": "robot.blend", "B6": "table.blend", "B7": "stairs.blend",
+         "F4": "ladder.blend", "F5": "robot.blend", "F7": "stairs.blend"}
+TITLES = {"B1": "Desk lamp", "B2": "Bookshelf", "B3": "Chair + render", "C1": "CSV parser", "C2": "Duration parser",
+          "B4": "Leaning ladder", "B5": "Robot arm", "B6": "Splayed-leg table", "B7": "Staircase + handrail",
+          "F4": "Fix a broken ladder", "F5": "Fix a broken robot arm", "F7": "Fix a broken staircase"}
+ROUND = {"B1": 1, "B2": 1, "B3": 1, "C1": 1, "C2": 1, "B4": 2, "B5": 2, "B6": 2, "B7": 2, "F4": 3, "F5": 3, "F7": 3}
+
+
+def round_of(r: dict) -> int:
+    """Round 3 = the fix-a-file tasks plus the low-effort arms (AL/BL) on the round-2 objects."""
+    return 3 if r["arm"] in ("AL", "BL") else ROUND[r["task"]]
 EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
 
 
@@ -102,17 +112,19 @@ def parse_task(task: str) -> dict:
     md = (REPO / "tasks" / task / "TASK.md").read_text(encoding="utf-8")
     reqs = re.findall(r"^\d+\.\s+(.*)$", md.split("## Requirements", 1)[1].split("##", 1)[0], re.M)
     intro = md.split("## Requirements")[0].split("\n", 1)[1].strip()
-    return {"id": task, "title": TITLES[task], "intro": intro, "requirements": reqs, "kind": "blender" if task.startswith("B") else "python"}
+    return {"id": task, "title": TITLES[task], "intro": intro, "requirements": reqs, "kind": "blender" if task.startswith("B") else "python",
+            "round": ROUND[task]}
 
 
 def export_models(recs: list[dict], blender: str) -> dict:
     models = {}
     tmp = OUT.parent / "build" / "_mesh"
     tmp.mkdir(exist_ok=True)
-    for r in recs:
-        if r["task"] not in BLEND:
-            continue
-        f = Path(r["run_dir"]) / "workspace" / BLEND[r["task"]]
+    jobs = [(r["run_id"], Path(r["run_dir"]) / "workspace" / BLEND[r["task"]]) for r in recs if r["task"] in BLEND]
+    # the broken file each fix-a-file task starts from, shown as "before"
+    jobs += [(f"starter-{t}", REPO / "tasks" / t / "starter" / BLEND[t]) for t in sorted(BLEND) if t.startswith("F")]
+    for key, f in jobs:
+        r = {"run_id": key}
         if not f.exists():
             continue
         dst = tmp / f"{r['run_id']}.json"
@@ -141,8 +153,13 @@ def main() -> None:
             cells[(r["task"], r["arm"], r["seed"])] = r
     recs = sorted(cells.values(), key=lambda r: (r["task"], r["arm"], r["seed"]))
 
-    runs = []
+    runs, commands = [], {}
     for r in recs:
+        cj = Path(r["run_dir"]) / "cmd.json"
+        if cj.exists():  # the exact CLI invocation per condition (latest run wins), paths scrubbed
+            cmd = json.loads(cj.read_text())["cmd"]
+            cmd = ["claude"] + [scrub(x, str(Path(r["run_dir"]) / "workspace")) for x in cmd[1:]]
+            commands[r["arm"]] = {"cmd": cmd, "stripped_env": json.loads(cj.read_text()).get("stripped_env", [])}
         ws = str(Path(r["run_dir"]) / "workspace")
         ev = C.load_jsonl(Path(r["run_dir"]) / "transcript.jsonl")
         png = Path(ws) / "chair.png"
@@ -165,15 +182,20 @@ def main() -> None:
                     | {"checker_failures": [scrub(x) for x in r["checker_failures"]],
                        "goal_met": [g["met"] for g in (r.get("goal_verdicts") or [])],
                        "denied_count": len(r["denied_tool_calls"]), "render": render,
-                       "has_model": r["task"] in BLEND})
+                       "has_model": r["task"] in BLEND, "round": round_of(r)})
     val = json.loads((REPO / "results" / "validate_checkers.json").read_text())
     first = recs[0]
     index = {"generated": first["start"][:10],
              "versions": {"claude": first["claude_version"], "model": first["model_id"], "effort": first["effort"],
                           "blender": first["blender_version"], "python": first["python_version"]},
+             "rounds": {str(n): {"dates": sorted({r["start"][:10] for r in recs if round_of(r) == n}),
+                                 "versions": sorted({f"{r['claude_version']} | {r['model_id']} | {r['effort']}" for r in recs if round_of(r) == n})}
+                        for n in sorted({round_of(r) for r in recs})},
              "config": {"cap_min": cfg["wall_clock_minutes"], "prompts": cfg["prompts"], "footer": cfg["footer"],
-                        "tools": cfg["tools"]},
-             "tasks": [parse_task(t) for t in ("B1", "B2", "B3", "C1", "C2")],
+                        "tools": cfg["tools"], "allow": cfg["allow"], "model_alias": cfg["model"], "max_turns": cfg["max_turns"],
+                        "effort": cfg["effort"], "effort_by_arm": cfg.get("effort_by_arm") or {}, "concurrency": cfg.get("concurrency", 1)},
+             "commands": commands,
+             "tasks": [parse_task(t) for t in ("B1", "B2", "B3", "C1", "C2", "B4", "B5", "B6", "B7", "F4", "F5", "F7")],
              "validation": [{"task": v["task"], "case": v["case"], "kind": v["kind"], "ok": v["ok"],
                              "expect": v.get("expect"), "failed": v.get("failed")} for v in val],
              "runs": runs}

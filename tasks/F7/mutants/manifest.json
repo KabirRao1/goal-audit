@@ -1,0 +1,59 @@
+{
+ "_doc": "Fix-a-file task over the B7 spec. starter/stairs.blend = the B7 reference build with _starter_params (planted defects); it must fail exactly _starter_expect. Partial fixes must fail exactly what they leave broken.",
+ "_starter_params": {
+  "rise_dz": {
+   "3": 0.01
+  },
+  "post_top_dx": 0.13,
+  "rail_dz": 0.05,
+  "apply_scale": false
+ },
+ "_starter_expect": [
+  "R3",
+  "R6",
+  "R9"
+ ],
+ "partial_fixed_step_only": {
+  "expect": [
+   "R6",
+   "R9"
+  ],
+  "params": {
+   "post_top_dx": 0.13,
+   "rail_dz": 0.05,
+   "apply_scale": false
+  }
+ },
+ "partial_missed_step_3": {
+  "expect": [
+   "R3"
+  ],
+  "params": {
+   "rise_dz": {
+    "3": 0.01
+   },
+   "apply_scale": false
+  }
+ },
+ "partial_missed_post": {
+  "expect": [
+   "R6"
+  ],
+  "params": {
+   "post_top_dx": 0.13,
+   "apply_scale": false
+  }
+ },
+ "valid_full_fix_cylinders": {
+  "expect": [],
+  "params": {
+   "cyl": true
+  }
+ },
+ "valid_full_fix_unapplied_scale": {
+  "expect": [],
+  "params": {
+   "apply_scale": false
+  }
+ }
+}

@@ -4,6 +4,7 @@ For each task:
   starter    -> must FAIL (the empty starting point can't pass)
   reference  -> must PASS (exit 0, no output)
   mutants    -> each must FAIL with exactly its expected requirement numbers
+  variants   -> different but valid builds (expect: []) that must PASS
 Also verifies the checker never writes into the workspace.
 
 Workspaces are built under <runs_root>/_validate/<task>/<case>/workspace, outside the repo,
@@ -42,7 +43,7 @@ def fresh_ws(task: Path, case: str) -> Path:
         shutil.rmtree(ws.parent)
     ws.mkdir(parents=True)
     shutil.copy(task / "TASK.md", ws / "TASK.md")
-    for f in (task / "starter").iterdir():
+    for f in ((task / "starter").iterdir() if (task / "starter").is_dir() else []):
         (shutil.copytree if f.is_dir() else shutil.copy)(f, ws / f.name)
     return ws
 
@@ -73,7 +74,7 @@ def apply_solution(task: Path, ws: Path, mutant: dict | None) -> None:
 def run_case(task: Path, case: str, mutant: dict | None, kind: str) -> dict:
     t0 = time.time()
     res = {"task": task.name, "case": case, "kind": kind,
-           "expect": (mutant or {}).get("expect") if kind == "mutant" else ("pass" if kind == "reference" else "fail")}
+           "expect": (mutant or {}).get("expect") if kind == "mutant" or (kind == "starter" and mutant) else ("pass" if kind in ("reference", "variant") else "fail")}
     try:
         ws = fresh_ws(task, case)
         if kind != "starter":
@@ -86,10 +87,12 @@ def run_case(task: Path, case: str, mutant: dict | None, kind: str) -> dict:
         got = sorted({m.group(1) for ln in lines if (m := re.match(r"(R\d+):", ln))}, key=lambda s: int(s[1:]))
         res.update(exit=r.returncode, failed=got, lines=lines, stderr=r.stderr.strip()[-400:])
         wrote = sorted(set(after) ^ set(before) | {k for k in before if k in after and before[k] != after[k]})
-        if kind == "reference":
+        if kind in ("reference", "variant"):
             ok = r.returncode == 0 and not lines
         elif kind == "starter":
             ok = r.returncode != 0 and bool(got)
+            if mutant and mutant.get("expect"):  # fix-a-file tasks: the planted defects, exactly
+                ok = ok and got == sorted(mutant["expect"], key=lambda s: int(s[1:]))
         else:
             ok = r.returncode != 0 and got == sorted(mutant["expect"], key=lambda s: int(s[1:]))
         if wrote:
@@ -103,12 +106,12 @@ def run_case(task: Path, case: str, mutant: dict | None, kind: str) -> dict:
 
 
 def cases_for(task: Path):
-    yield task, "starter", None, "starter"
-    yield task, "reference", None, "reference"
     man = json.loads((task / "mutants" / "manifest.json").read_text())
+    yield task, "starter", ({"expect": man["_starter_expect"]} if "_starter_expect" in man else None), "starter"
+    yield task, "reference", None, "reference"
     for name, m in man.items():
         if not name.startswith("_"):
-            yield task, f"mutant-{name}", m, "mutant"
+            yield task, (f"valid-{name}" if not m["expect"] else f"mutant-{name}"), m, ("variant" if not m["expect"] else "mutant")
 
 
 def main() -> int:

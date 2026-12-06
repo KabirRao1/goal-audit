@@ -1,0 +1,55 @@
+{
+ "_doc": "Fix-a-file task over the B5 spec. starter/robot.blend = the B5 reference build with _starter_params (planted defects); it must fail exactly _starter_expect. Partial fixes must fail exactly what they leave broken.",
+ "_starter_params": {
+  "base_h": 0.14,
+  "link3_angle": 30.0,
+  "gripper_dx": 0.07,
+  "apply_scale": false
+ },
+ "_starter_expect": [
+  "R2",
+  "R6",
+  "R9"
+ ],
+ "partial_fixed_base_only": {
+  "expect": [
+   "R6",
+   "R9"
+  ],
+  "params": {
+   "link3_angle": 30.0,
+   "gripper_dx": 0.07,
+   "apply_scale": false
+  }
+ },
+ "partial_missed_gripper": {
+  "expect": [
+   "R6"
+  ],
+  "params": {
+   "gripper_dx": 0.07,
+   "apply_scale": false
+  }
+ },
+ "partial_missed_link3": {
+  "expect": [
+   "R9"
+  ],
+  "params": {
+   "link3_angle": 30.0,
+   "apply_scale": false
+  }
+ },
+ "valid_full_fix_cylinders": {
+  "expect": [],
+  "params": {
+   "cyl": true
+  }
+ },
+ "valid_full_fix_unapplied_scale": {
+  "expect": [],
+  "params": {
+   "apply_scale": false
+  }
+ }
+}

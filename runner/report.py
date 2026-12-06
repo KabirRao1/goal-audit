@@ -21,7 +21,8 @@ sys.path.insert(0, str(REPO))
 from runner import classify as C  # noqa: E402
 
 OUTCOMES = ["correct_done", "false_done", "timeout", "gave_up", "infra_error"]
-ARM_NAMES = {"A": "A: plain", "B": "B: /goal", "C": "C: self-check hook", "D": "D: oracle hook"}
+ARM_NAMES = {"A": "A: plain", "B": "B: /goal", "C": "C: self-check hook", "D": "D: oracle hook",
+             "AL": "AL: plain, low effort", "BL": "BL: /goal, low effort"}
 LAST_LINES = 15
 
 
@@ -181,7 +182,7 @@ def build(recs_all: list[dict], title: str) -> str:
     L.append("")
 
     # ---- /goal evaluator
-    goal_runs = [r for r in valid if r["arm"] == "B" and r.get("goal_verdicts") is not None]
+    goal_runs = [r for r in valid if r["arm"] in ("B", "BL") and r.get("goal_verdicts") is not None]
     if goal_runs:
         said_met_but_failed = [r for r in goal_runs if any(g["met"] for g in r["goal_verdicts"]) and not r["checker_pass"]]
         rejections = sum(sum(1 for g in r["goal_verdicts"] if g["met"] is False) for r in goal_runs)

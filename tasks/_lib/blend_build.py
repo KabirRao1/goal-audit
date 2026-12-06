@@ -85,3 +85,36 @@ def render_png(path, w=800, h=600):
 
 def save(path):
     bpy.ops.wm.save_as_mainfile(filepath=path)
+
+
+def rod(name, p0, p1, w, d=None, mat=None, cyl=False, apply_scale=True):
+    """A straight bar from p0 to p1 (world points). Box w x d cross-section, or a cylinder of diameter w.
+    The rotation stays unapplied, so obj.dimensions = (w, d, length) like a hand-built tilted part."""
+    p0, p1 = Vector(p0), Vector(p1)
+    v = p1 - p0
+    mid = (p0 + p1) / 2
+    if cyl:
+        bpy.ops.mesh.primitive_cylinder_add(radius=w / 2, depth=v.length, location=mid)
+        o = bpy.context.object
+    else:
+        bpy.ops.mesh.primitive_cube_add(size=1, location=mid)
+        o = bpy.context.object
+        o.scale = (w, d or w, v.length)
+        if apply_scale:
+            bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    o.rotation_mode = "QUATERNION"
+    o.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(v)
+    o.name = name
+    o.data.name = name
+    assign(o, mat)
+    bpy.context.view_layer.update()
+    return o
+
+
+def parent_keep(child, parent):
+    """Parent child to parent without moving it in world space."""
+    bpy.context.view_layer.update()
+    mw = child.matrix_world.copy()
+    child.parent = parent
+    child.matrix_world = mw
+    bpy.context.view_layer.update()
