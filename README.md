@@ -32,3 +32,15 @@ It prints one `R<n>: ...` line per failed requirement and exits 0 only if everyt
 - Source: `site/public/` (index.html, app.js, viewer.js, data/, renders/)
 - Rebuild data after new runs: `python site/build/build_data.py`. It exports every Blender build's mesh with `site/build/export_mesh.py` and scrubs local paths, the account name and emails (it ends with a leak check). Agent renders are re-encoded to WebP, because Blender stamps the local file path into PNG metadata.
 - The false-done story text in `app.js` (`STORY`) is hand-written for B1-A-s1/s2. New false dones fall back to the checker output.
+
+## Deploying the website
+
+`site/public/` is a plain static site (HTML, JS and JSON data; three.js loads from cdnjs), so it runs on any static host with no build step.
+
+Cloudflare Pages (free, works with a private repo):
+1. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick this repo.
+2. Framework preset: None. Build command: empty. Build output directory: `site/public`.
+3. Deploy. Every push to `main` redeploys.
+4. Custom domain: Pages project → Custom domains → add the domain. If the domain is bought through Cloudflare Registrar, DNS is set up automatically.
+
+To refresh the data after new runs: `python site/build/build_data.py`, check that it prints `leak check: clean`, then commit and push.
