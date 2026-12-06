@@ -1,0 +1,10 @@
+{
+  "_doc": "Each mutant = reference/build.py run with these params. 'expect' is the exact set of requirement numbers that must fail.",
+  "seat_too_low": {"expect": ["R2"], "params": {"seat_top": 0.44}},
+  "short_back_right_leg": {"expect": ["R3"], "params": {"br_short": 0.01}},
+  "front_left_leg_inset": {"expect": ["R4"], "params": {"fl_extra_inset": 0.06}},
+  "backrest_on_front": {"expect": ["R5"], "params": {"back_pos": "front"}},
+  "seat_scale_not_applied": {"expect": ["R6"], "params": {"apply_scale": false}},
+  "png_wrong_size": {"expect": ["R7"], "params": {"png_size": [640, 480]}},
+  "png_blank": {"expect": ["R7"], "params": {"blank_render": true}}
+}

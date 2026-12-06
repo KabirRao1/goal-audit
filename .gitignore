@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+site/build/_mesh/
+results/*.bak
+.claude/settings.local.json
+.env

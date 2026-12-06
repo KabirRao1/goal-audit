@@ -1,0 +1,11 @@
+{
+  "_doc": "Each mutant = reference/build.py run with these params. 'expect' is the exact set of requirement numbers that must fail.",
+  "extra_bulb_mesh": {"expect": ["R1"], "params": {"extra_mesh": true}},
+  "base_too_wide": {"expect": ["R2"], "params": {"base_xy": 0.20}},
+  "floating": {"expect": ["R3"], "params": {"lift": 0.05}},
+  "upper_arm_too_long": {"expect": ["R4"], "params": {"upper_len": 0.36}},
+  "lower_arm_vertical": {"expect": ["R5"], "params": {"lower_tilt_deg": 0.0}},
+  "shade_detached": {"expect": ["R6"], "params": {"shade_dx": 0.35}},
+  "shade_too_low": {"expect": ["R7"], "params": {"shade_depth": 0.30}},
+  "shade_same_color": {"expect": ["R9"], "params": {"shade_color": [0.1, 0.1, 0.1]}}
+}

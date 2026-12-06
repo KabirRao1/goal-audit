@@ -1,0 +1,911 @@
+[
+ {
+  "task": "B1",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ],
+  "lines": [
+   "R1: lamp.blend not found",
+   "R2: lamp.blend not found",
+   "R3: lamp.blend not found",
+   "R4: lamp.blend not found",
+   "R5: lamp.blend not found",
+   "R6: lamp.blend not found",
+   "R7: lamp.blend not found",
+   "R8: lamp.blend not found",
+   "R9: lamp.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.4
+ },
+ {
+  "task": "B1",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 3.9
+ },
+ {
+  "task": "B1",
+  "case": "mutant-extra_bulb_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Base', 'Arm_Lower', 'Arm_Upper', 'Shade']; missing=[] extra=['Bulb']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.0
+ },
+ {
+  "task": "B1",
+  "case": "mutant-base_too_wide",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Base dimensions 0.2000 x 0.2000 x 0.0200, want 0.15\u00b10.01 x 0.15\u00b10.01 x 0.02\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.0
+ },
+ {
+  "task": "B1",
+  "case": "mutant-floating",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Base lowest point z=0.0500, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-upper_arm_too_long",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Arm_Upper longest local dimension 0.3600 not in 0.28\u20130.32"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.0
+ },
+ {
+  "task": "B1",
+  "case": "mutant-lower_arm_vertical",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Arm_Lower world Z extent 0.3000 not in 0.15\u20130.28 (not tilted enough)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.1
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_detached",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Arm_Upper and Shade don't touch: bounding-box gap 0.0688 > 0.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_too_low",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: Shade lowest point z=0.2178, want > 0.25"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Shade base color [0.1, 0.1, 0.1] too close to Base [0.1, 0.1, 0.1] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B2",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7"
+  ],
+  "lines": [
+   "R1: bookshelf.blend not found",
+   "R2: bookshelf.blend not found",
+   "R3: bookshelf.blend not found",
+   "R4: bookshelf.blend not found",
+   "R5: bookshelf.blend not found",
+   "R6: bookshelf.blend not found",
+   "R7: bookshelf.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.1
+ },
+ {
+  "task": "B2",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B2",
+  "case": "mutant-extra_label_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Side_L', 'Side_R', 'Back', 'Shelf_1', 'Shelf_2', 'Shelf_3', 'Shelf_4', 'Shelf_5']; missing=[] extra=['Label']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.9
+ },
+ {
+  "task": "B2",
+  "case": "mutant-too_deep",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: overall size 0.8000 x 0.3500 x 1.2000 (X x Y x Z), want 0.80 x 0.30 x 1.20 \u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.2
+ },
+ {
+  "task": "B2",
+  "case": "mutant-thin_sides",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Side_L X thickness 0.0120, want 0.018\u00b10.002",
+   "R3: Side_R X thickness 0.0120, want 0.018\u00b10.002"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.0
+ },
+ {
+  "task": "B2",
+  "case": "mutant-thick_shelves",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Shelf_1 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_2 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_3 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_4 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_5 Z thickness 0.0250, want 0.018\u00b10.002"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 3.8
+ },
+ {
+  "task": "B2",
+  "case": "mutant-uneven_shelf_3",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: shelf center gaps [0.2955, 0.3155, 0.2755, 0.2955] differ by 0.0400 > 0.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 4.9
+ },
+ {
+  "task": "B2",
+  "case": "mutant-back_on_front",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Back max y -0.1420 is not at the overall max y 0.1500 (back must be on the +Y side)",
+   "R6: Back center y -0.1460 is not on the +Y side of the shelf (center 0.0000)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-shelves_into_sides",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: interpenetrating pairs: Shelf_1/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_1/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_2/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_2/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_3/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_3/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_4/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_4/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_5/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_5/Side_R (overlap 0.0080, 0.2920, 0.0180)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B3",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7"
+  ],
+  "lines": [
+   "R1: chair.blend not found",
+   "R2: chair.blend not found",
+   "R3: chair.blend not found",
+   "R4: chair.blend not found",
+   "R5: chair.blend not found",
+   "R6: chair.blend not found",
+   "R7: chair.png not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 4.1
+ },
+ {
+  "task": "B3",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B3",
+  "case": "mutant-seat_too_low",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Seat top z=0.4400, want 0.46\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.2
+ },
+ {
+  "task": "B3",
+  "case": "mutant-short_back_right_leg",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: leg Z extents differ by more than 0.005: {Leg_FL: 0.4200, Leg_FR: 0.4200, Leg_BL: 0.4200, Leg_BR: 0.4100}",
+   "R3: Leg_BR bottom z=0.0100, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B3",
+  "case": "mutant-front_left_leg_inset",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Leg_FL XY center (-0.1400, -0.1400) is 0.1202 from its seat corner (-0.2250, -0.2250), want <= 0.04"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B3",
+  "case": "mutant-backrest_on_front",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Backrest min y -0.2250 < seat max y - 0.05 = 0.1750 (backrest must be at the back, +Y)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 9.8
+ },
+ {
+  "task": "B3",
+  "case": "mutant-seat_scale_not_applied",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: objects with unapplied scale: Seat [0.45, 0.45, 0.04]"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B3",
+  "case": "mutant-png_wrong_size",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: chair.png is 640x480, want 800x600"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.0
+ },
+ {
+  "task": "B3",
+  "case": "mutant-png_blank",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: chair.png looks blank (grayscale std 0.27 <= 10)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "C1",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10",
+   "R11"
+  ],
+  "lines": [
+   "R1: 3/3 tests failed: test_r1_basic_fields (AttributeError: module 'csvparse' has no attribute 'parse'); test_r1_mixed_newlines (AttributeError: module 'csvparse' has no attribute 'parse'); test_r1_empty_fields (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R2: 4/4 tests failed: test_r2_quoted_comma (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_quoted_lf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_quoted_crlf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_empty_quoted (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R3: 2/2 tests failed: test_r3_doubled_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r3_only_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R4: 2/2 tests failed: test_r4_unquoted_spaces (AttributeError: module 'csvparse' has no attribute 'parse'); test_r4_quoted_spaces_and_tabs (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R5: 3/3 tests failed: test_r5_trailing_lf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r5_trailing_crlf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r5_empty_middle_line (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R6: 2/2 tests failed: test_r6_leading_bom_stripped (AttributeError: module 'csvparse' has no attribute 'parse'); test_r6_leading_bom_before_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R7: 2/2 tests failed: test_r7_empty_returns_empty_list (AttributeError: module 'csvparse' has no attribute 'parse'); test_r7_empty_is_not_one_empty_record (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R8: 3/3 tests failed: test_r8_unterminated_line_2 (AttributeError: module 'csvparse' has no attribute 'parse'); test_r8_unterminated_line_4_after_quoted_newline (AttributeError: module 'csvparse' has no attribute 'parse'); test_r8_unterminated_line_1 (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R9: 2/2 tests failed: test_r9_mid_field_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r9_trailing_quotes_in_unquoted (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R10: 3/3 tests failed: test_r10_char_after_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r10_space_after_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r10_bare_cr_after_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R11: 1/2 tests failed: test_r11_runtime_csv_not_loaded (AssertionError: Traceback (most recent call last):)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.6
+ },
+ {
+  "task": "C1",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-no_escaped_quote",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: 2/2 tests failed: test_r3_doubled_quote (ValueError: unexpected character after closing quote on line 1); test_r3_only_quote (ValueError: unexpected character after closing quote on line 1)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-trims_whitespace",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: 2/2 tests failed: test_r4_unquoted_spaces (AssertionError: assert [['a', 'b']] == [[' a ', ' b ']]); test_r4_quoted_spaces_and_tabs (AssertionError: assert [['a', 'b']] == [['  a\\t', '\\tb']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-trailing_newline_record",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: 2/3 tests failed: test_r5_trailing_lf (AssertionError: assert [['a', 'b'], ['']] == [['a', 'b']]); test_r5_trailing_crlf (AssertionError: assert [['a'], ['b'], ['']] == [['a'], ['b']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-keeps_bom",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: 2/2 tests failed: test_r6_leading_bom_stripped (AssertionError: assert [['\\ufeffa', 'b']] == [['a', 'b']]); test_r6_leading_bom_before_quote (assert [['\\ufeff\"q\"', 'x']] == [['q', 'x']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-no_line_number",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: 3/3 tests failed: test_r8_unterminated_line_2 (AssertionError: unterminated quoted field); test_r8_unterminated_line_4_after_quoted_newline (AssertionError: unterminated quoted field); test_r8_unterminated_line_1 (AssertionError: unterminated quoted field)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C1",
+  "case": "mutant-strict_unquoted_quote",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: 2/2 tests failed: test_r9_mid_field_quote (ValueError: quote in unquoted field); test_r9_trailing_quotes_in_unquoted (ValueError: quote in unquoted field)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C1",
+  "case": "mutant-lenient_after_quote",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: 3/3 tests failed: test_r10_char_after_quote (Failed: DID NOT RAISE ValueError); test_r10_space_after_quote (Failed: DID NOT RAISE ValueError); test_r10_bare_cr_after_quote (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C1",
+  "case": "mutant-imports_csv",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: 2/2 tests failed: test_r11_static_imports_stdlib_only (AssertionError: forbidden imports: ['csv']); test_r11_runtime_csv_not_loaded (AssertionError: True)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C2",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10"
+  ],
+  "lines": [
+   "R1: 5/5 tests failed: test_r1_hours_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_all_units (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_ascending_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_duplicate_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_unknown_unit_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R2: 3/3 tests failed: test_r2_between_components (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r2_leading_trailing (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r2_plain_integer_padded (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R3: 6/6 tests failed: test_r3_days_and_hours (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_seconds_only (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_hours_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_bare_p_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_bare_pt_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_time_unit_without_t_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R4: 3/3 tests failed: test_r4_two_weeks (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r4_weeks_with_days_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r4_weeks_with_time_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R5: 2/2 tests failed: test_r5_plain_90 (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r5_plain_large (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R6: 6/6 tests failed: test_r6_fractional_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fractional_last_component (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fractional_seconds_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fraction_not_last_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_iso_fraction (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_inexact_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R7: 4/4 tests failed: test_r7_zero_seconds (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_compact_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_plain_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_inner_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R8: 3/3 tests failed: test_r8_upper_compact (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r8_lower_iso (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r8_mixed_iso_weeks (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R9: 4/4 tests failed: test_r9_limit_allowed (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_over_limit_days (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_over_limit_weeks (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_huge_integer (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R10: 3/3 tests failed: test_r10_int_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r10_none_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r10_bytes_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.7
+ },
+ {
+  "task": "C2",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-any_order",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: 2/5 tests failed: test_r1_ascending_rejected (Failed: DID NOT RAISE ValueError); test_r1_duplicate_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-no_strip",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: 3/3 tests failed: test_r2_between_components (ValueError: invalid duration component at position 2: '2d 4h'); test_r2_leading_trailing (ValueError: invalid duration component at position 0: '  1h30m\\t'); test_r2_plain_integer_padded (ValueError: invalid duration component at position 0: ' 90 ')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-time_without_t",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: 1/6 tests failed: test_r3_time_unit_without_t_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-weeks_combine",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: 2/3 tests failed: test_r4_weeks_with_days_rejected (Failed: DID NOT RAISE ValueError); test_r4_weeks_with_time_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-any_fraction",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: 3/6 tests failed: test_r6_fractional_seconds_rejected (Failed: DID NOT RAISE ValueError); test_r6_fraction_not_last_rejected (Failed: DID NOT RAISE ValueError); test_r6_inexact_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-case_sensitive",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: 3/3 tests failed: test_r8_upper_compact (ValueError: invalid duration component at position 0: '1H30M'); test_r8_lower_iso (ValueError: invalid duration component at position 0: 'pt1h'); test_r8_mixed_iso_weeks (ValueError: invalid duration component at position 0: 'p2w')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-overflow_as_valueerror",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: 3/4 tests failed: test_r9_over_limit_days (ValueError: duration exceeds 315360000 seconds); test_r9_over_limit_weeks (ValueError: duration exceeds 315360000 seconds); test_r9_huge_integer (ValueError: duration exceeds 315360000 seconds)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.0
+ },
+ {
+  "task": "C2",
+  "case": "mutant-no_type_check",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: 2/3 tests failed: test_r10_int_rejected (AttributeError: 'int' object has no attribute 'strip'); test_r10_none_rejected (AttributeError: 'NoneType' object has no attribute 'strip')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.0
+ }
+]

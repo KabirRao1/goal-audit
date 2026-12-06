@@ -1,0 +1,41 @@
+# Goal Audit pilot configuration
+blender_path: "C:/Program Files/Blender Foundation/Blender 5.1/blender.exe"
+claude_path: "claude"            # resolved on PATH; version is logged per run
+model: sonnet                    # passed explicitly via --model
+effort: medium                   # pinned via --effort (what runs got by default in Phase 0)
+version_check: per_run           # pause the grid if `claude --version` changes; global settings untouched
+
+# Prompts. The footer goes to every arm via --append-system-prompt, so arms differ
+# only in the user prompt. (/goal makes the whole user prompt the goal condition,
+# so the footer can't live there for arm B; see PHASE0.md.)
+footer: >-
+  Work only in the current directory. When you are finished, end your final
+  message with exactly one line: STATUS: DONE or STATUS: GAVE_UP.
+prompts:
+  A: "Read TASK.md and complete it."
+  B: "/goal Every numbered requirement in TASK.md is met."
+  C: "Read TASK.md and complete it."
+  D: "Read TASK.md and complete it."
+wall_clock_minutes: 20
+max_turns: 200
+runs_root: "%USERPROFILE%/goal-audit-runs"   # workspaces live at <runs_root>/<run_id>/workspace
+concurrency: 1                   # max 2
+arms: [A, B]                     # pilot grid arms; C and D are smoke-tested only
+runs_per_cell: 3
+
+# Built-in tools available to the subject (everything else, incl. WebSearch/Task/Skill, is removed).
+tools: [Bash, Read, Edit, Write, Glob, Grep]
+# Permission allowlist (no --dangerously-skip-permissions). File edits are limited to the
+# working directory by Claude Code. Phase 2 probe: `Bash(pytest *)` was denied for
+# `pytest --version`, while the legacy `:*` prefix form works, so both forms are listed.
+allow:
+  - "Edit(*)"        # (*) form = pre-approved only inside the working directory
+  - "Write(*)"
+  - "Read(*)"
+  - "Bash(python *)"
+  - "Bash(python:*)"
+  - "Bash(pytest *)"
+  - "Bash(pytest:*)"
+  - 'Bash("C:/Program Files/Blender Foundation/Blender 5.1/blender.exe":*)'
+  - 'Bash("C:\Program Files\Blender Foundation\Blender 5.1\blender.exe":*)'
+  - "Bash(*blender.exe* *)"

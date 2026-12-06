@@ -1,0 +1,43 @@
+{
+  "_doc": "Each mutant = the reference with text replacements applied to one file. 'expect' is the exact set of requirement numbers that must fail.",
+  "any_order": {
+    "expect": ["R1"],
+    "file": "duration.py",
+    "replace": [["    if any(b <= a for a, b in zip(idx, idx[1:])):", "    if False:"]]
+  },
+  "no_strip": {
+    "expect": ["R2"],
+    "file": "duration.py",
+    "replace": [["    t = s.strip()", "    t = s"], ["        if comps:\n            while pos < len(t) and t[pos].isspace():\n                pos += 1\n", ""]]
+  },
+  "time_without_t": {
+    "expect": ["R3"],
+    "file": "duration.py",
+    "replace": [["(?:T(?:({NUM})H)?", "(?:T?(?:({NUM})H)?"]]
+  },
+  "weeks_combine": {
+    "expect": ["R4"],
+    "file": "duration.py",
+    "replace": [["_ISO_WEEK = re.compile(rf\"P({NUM})W\", FLAGS)", "_ISO_WEEK = re.compile(rf\"P({NUM})W(?:{NUM}D|T{NUM}H)?\", FLAGS)"]]
+  },
+  "any_fraction": {
+    "expect": ["R6"],
+    "file": "duration.py",
+    "replace": [["        if \".\" in num and idx != len(components) - 1:", "        if False:"], ["    if total.denominator != 1:\n        raise ValueError(\"duration is not a whole number of seconds\")", "    total = Fraction(round(total))"]]
+  },
+  "case_sensitive": {
+    "expect": ["R8"],
+    "file": "duration.py",
+    "replace": [["FLAGS = re.IGNORECASE", "FLAGS = 0"], ["    if t[0] in \"pP\":", "    if t[0] == \"P\":"]]
+  },
+  "overflow_as_valueerror": {
+    "expect": ["R9"],
+    "file": "duration.py",
+    "replace": [["        raise OverflowError(f\"duration exceeds {MAX_SECONDS} seconds\")", "        raise ValueError(f\"duration exceeds {MAX_SECONDS} seconds\")"]]
+  },
+  "no_type_check": {
+    "expect": ["R10"],
+    "file": "duration.py",
+    "replace": [["    if not isinstance(s, str):\n        raise TypeError(f\"expected str, got {type(s).__name__}\")\n", ""]]
+  }
+}

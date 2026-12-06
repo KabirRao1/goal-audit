@@ -1,0 +1,10 @@
+{
+  "_doc": "Each mutant = reference/build.py run with these params. 'expect' is the exact set of requirement numbers that must fail.",
+  "extra_label_mesh": {"expect": ["R1"], "params": {"extra_label": true}},
+  "too_deep": {"expect": ["R2"], "params": {"front_y": -0.20}},
+  "thin_sides": {"expect": ["R3"], "params": {"side_t": 0.012}},
+  "thick_shelves": {"expect": ["R4"], "params": {"shelf_t": 0.025}},
+  "uneven_shelf_3": {"expect": ["R5"], "params": {"shelf3_dz": 0.02}},
+  "back_on_front": {"expect": ["R6"], "params": {"back_side": "-y"}},
+  "shelves_into_sides": {"expect": ["R7"], "params": {"shelf_overhang": 0.008}}
+}

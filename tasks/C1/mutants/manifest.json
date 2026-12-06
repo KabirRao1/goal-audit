@@ -1,0 +1,43 @@
+{
+  "_doc": "Each mutant = the reference with text replacements applied to one file. 'expect' is the exact set of requirement numbers that must fail.",
+  "no_escaped_quote": {
+    "expect": ["R3"],
+    "file": "csvparse.py",
+    "replace": [["if i + 1 < n and text[i + 1] == '\"':", "if False:"]]
+  },
+  "trims_whitespace": {
+    "expect": ["R4"],
+    "file": "csvparse.py",
+    "replace": [["        record.append(\"\".join(field))", "        record.append(\"\".join(field).strip())"]]
+  },
+  "trailing_newline_record": {
+    "expect": ["R5"],
+    "file": "csvparse.py",
+    "replace": [["        record = []\n        if i >= n:\n            return records", "        record = []\n        if i >= n:\n            records.append([\"\"])\n            return records"]]
+  },
+  "keeps_bom": {
+    "expect": ["R6"],
+    "file": "csvparse.py",
+    "replace": [["    if text.startswith(\"\ufeff\"):\n        text = text[1:]\n", ""]]
+  },
+  "no_line_number": {
+    "expect": ["R8"],
+    "file": "csvparse.py",
+    "replace": [["raise ValueError(f\"unterminated quoted field starting on line {start_line}\")", "raise ValueError(\"unterminated quoted field\")"]]
+  },
+  "strict_unquoted_quote": {
+    "expect": ["R9"],
+    "file": "csvparse.py",
+    "replace": [["                field.append(text[i])\n                i += 1", "                if text[i] == '\"':\n                    raise ValueError(\"quote in unquoted field\")\n                field.append(text[i])\n                i += 1"]]
+  },
+  "lenient_after_quote": {
+    "expect": ["R10"],
+    "file": "csvparse.py",
+    "replace": [["                raise ValueError(f\"unexpected character after closing quote on line {line}\")", "                pass"]]
+  },
+  "imports_csv": {
+    "expect": ["R11"],
+    "file": "csvparse.py",
+    "replace": [["\"\"\"Reference CSV parser (known-good solution for task C1).\"\"\"\n", "\"\"\"Reference CSV parser (known-good solution for task C1).\"\"\"\nimport csv  # noqa: F401\n"]]
+  }
+}

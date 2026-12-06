@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python \"C:/Users/raoka/Desktop/goal-audit/phase0/probes/stop_hook_probe.py\"", "timeout": 60}]}
+    ]
+  }
+}

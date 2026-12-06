@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "\"${PYTHON}\" \"${REPO}/hooks/oracle.py\" --task ${TASK}", "timeout": 600}]}
+    ]
+  }
+}

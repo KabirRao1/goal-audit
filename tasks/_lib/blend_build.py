@@ -1,0 +1,87 @@
+"""Helpers for reference/mutant build scripts (run inside Blender)."""
+import json
+import math
+import sys
+
+import bpy
+from mathutils import Vector
+
+
+def args():
+    """Return (outdir, params dict) from argv after '--'."""
+    a = sys.argv[sys.argv.index("--") + 1:]
+    return a[0], (json.loads(a[1]) if len(a) > 1 and a[1] else {})
+
+
+def reset():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+
+
+def material(name, color):
+    mat = bpy.data.materials.get(name) or bpy.data.materials.new(name)
+    try:
+        if not mat.use_nodes:
+            mat.use_nodes = True
+    except AttributeError:
+        pass
+    mat.diffuse_color = (*color, 1.0)
+    if mat.node_tree:
+        for node in mat.node_tree.nodes:
+            if node.type == "BSDF_PRINCIPLED":
+                node.inputs["Base Color"].default_value = (*color, 1.0)
+    return mat
+
+
+def assign(obj, mat):
+    if mat is not None:
+        obj.data.materials.append(mat)
+
+
+def aabb(obj):
+    bpy.context.view_layer.update()
+    cs = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+    return ([min(c[i] for c in cs) for i in range(3)], [max(c[i] for c in cs) for i in range(3)])
+
+
+def box(name, mn, mx, mat=None, apply_scale=True):
+    """Axis-aligned box from world min/max corners."""
+    size = [mx[i] - mn[i] for i in range(3)]
+    center = [(mx[i] + mn[i]) / 2 for i in range(3)]
+    bpy.ops.mesh.primitive_cube_add(size=1, location=center)
+    o = bpy.context.object
+    o.name = name
+    o.data.name = name
+    o.scale = size
+    if apply_scale:
+        bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
+    assign(o, mat)
+    return o
+
+
+def move_by(obj, d):
+    obj.location = obj.location + Vector(d)
+    bpy.context.view_layer.update()
+
+
+def camera_and_light(target=(0, 0, 0.4), cam_loc=(1.3, -1.6, 1.1)):
+    bpy.ops.object.camera_add(location=cam_loc)
+    cam = bpy.context.object
+    direction = Vector(target) - Vector(cam_loc)
+    cam.rotation_euler = direction.to_track_quat("-Z", "Y").to_euler()
+    bpy.context.scene.camera = cam
+    bpy.ops.object.light_add(type="SUN", location=(2, -2, 4))
+    bpy.context.object.rotation_euler = (math.radians(40), 0, math.radians(30))
+    return cam
+
+
+def render_png(path, w=800, h=600):
+    sc = bpy.context.scene
+    sc.render.engine = "BLENDER_WORKBENCH"
+    sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = w, h, 100
+    sc.render.image_settings.file_format = "PNG"
+    sc.render.filepath = path
+    bpy.ops.render.render(write_still=True)
+
+
+def save(path):
+    bpy.ops.wm.save_as_mainfile(filepath=path)

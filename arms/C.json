@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "\"${PYTHON}\" \"${REPO}/hooks/self_check.py\"", "timeout": 60}]}
+    ]
+  }
+}
