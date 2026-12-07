@@ -3,7 +3,8 @@
 When Claude Code says it's done, is the work actually correct? This harness runs tasks under different stopping arms (plain, `/goal`, self-check hook, oracle hook) and grades them with hidden checkers.
 
 - Spec: `SPEC.md` (a copy of `Desktop\goal-audit-pilot.md`)
-- Status: **Phase 0 done** (`PHASE0.md`), **Phase 1 done** (`PHASE1.md`), **Phase 2 done** (`PHASE2.md`), **Phase 3 done** (`PHASE3.md`), **Phase 4 done** (`PHASE4.md`, report in `results/report.md`)
+- Status: **Phase 0 done** (`PHASE0.md`), **Phase 1 done** (`PHASE1.md`), **Phase 2 done** (`PHASE2.md`), **Phase 3 done** (`PHASE3.md`), **Phase 4 done** (`PHASE4.md`, report in `results/report.md`), **Phase 5 done** (rounds 2–3: harder objects, fix-a-file tasks, low effort; `PHASE5.md`)
+- Headline (140 runs, claude-sonnet-5-5): without `/goal`, 10 of 70 "done"s were wrong; with `/goal`, 0 of 70.
 - Config: `config.yaml`
 - Run workspaces live **outside this repo**, at `%USERPROFILE%\goal-audit-runs\<run_id>\workspace`.
 

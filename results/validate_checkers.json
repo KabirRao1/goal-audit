@@ -1,5 +1,2753 @@
 [
  {
+  "task": "B1",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ],
+  "lines": [
+   "R1: lamp.blend not found",
+   "R2: lamp.blend not found",
+   "R3: lamp.blend not found",
+   "R4: lamp.blend not found",
+   "R5: lamp.blend not found",
+   "R6: lamp.blend not found",
+   "R7: lamp.blend not found",
+   "R8: lamp.blend not found",
+   "R9: lamp.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "B1",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B1",
+  "case": "mutant-extra_bulb_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Base', 'Arm_Lower', 'Arm_Upper', 'Shade']; missing=[] extra=['Bulb']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-base_too_wide",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Base dimensions 0.2000 x 0.2000 x 0.0200, want 0.15\u00b10.01 x 0.15\u00b10.01 x 0.02\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B1",
+  "case": "mutant-floating",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Base lowest point z=0.0500, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B1",
+  "case": "mutant-upper_arm_too_long",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Arm_Upper longest local dimension 0.3600 not in 0.28\u20130.32"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-lower_arm_vertical",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Arm_Lower world Z extent 0.3000 not in 0.15\u20130.28 (not tilted enough)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_detached",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Arm_Upper and Shade don't touch: bounding-box gap 0.0688 > 0.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_too_low",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: Shade lowest point z=0.2178, want > 0.25"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.6
+ },
+ {
+  "task": "B1",
+  "case": "mutant-shade_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Shade base color [0.1, 0.1, 0.1] too close to Base [0.1, 0.1, 0.1] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7"
+  ],
+  "lines": [
+   "R1: bookshelf.blend not found",
+   "R2: bookshelf.blend not found",
+   "R3: bookshelf.blend not found",
+   "R4: bookshelf.blend not found",
+   "R5: bookshelf.blend not found",
+   "R6: bookshelf.blend not found",
+   "R7: bookshelf.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.7
+ },
+ {
+  "task": "B2",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.2
+ },
+ {
+  "task": "B2",
+  "case": "mutant-extra_label_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Side_L', 'Side_R', 'Back', 'Shelf_1', 'Shelf_2', 'Shelf_3', 'Shelf_4', 'Shelf_5']; missing=[] extra=['Label']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-too_deep",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: overall size 0.8000 x 0.3500 x 1.2000 (X x Y x Z), want 0.80 x 0.30 x 1.20 \u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-thin_sides",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Side_L X thickness 0.0120, want 0.018\u00b10.002",
+   "R3: Side_R X thickness 0.0120, want 0.018\u00b10.002"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.1
+ },
+ {
+  "task": "B2",
+  "case": "mutant-thick_shelves",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Shelf_1 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_2 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_3 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_4 Z thickness 0.0250, want 0.018\u00b10.002",
+   "R4: Shelf_5 Z thickness 0.0250, want 0.018\u00b10.002"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-uneven_shelf_3",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: shelf center gaps [0.2955, 0.3155, 0.2755, 0.2955] differ by 0.0400 > 0.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-back_on_front",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Back max y -0.1420 is not at the overall max y 0.1500 (back must be on the +Y side)",
+   "R6: Back center y -0.1460 is not on the +Y side of the shelf (center 0.0000)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B2",
+  "case": "mutant-shelves_into_sides",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: interpenetrating pairs: Shelf_1/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_1/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_2/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_2/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_3/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_3/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_4/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_4/Side_R (overlap 0.0080, 0.2920, 0.0180); Shelf_5/Side_L (overlap 0.0080, 0.2920, 0.0180); Shelf_5/Side_R (overlap 0.0080, 0.2920, 0.0180)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.3
+ },
+ {
+  "task": "B3",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7"
+  ],
+  "lines": [
+   "R1: chair.blend not found",
+   "R2: chair.blend not found",
+   "R3: chair.blend not found",
+   "R4: chair.blend not found",
+   "R5: chair.blend not found",
+   "R6: chair.blend not found",
+   "R7: chair.png not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 2.9
+ },
+ {
+  "task": "B3",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 10.1
+ },
+ {
+  "task": "B3",
+  "case": "mutant-seat_too_low",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Seat top z=0.4400, want 0.46\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 10.7
+ },
+ {
+  "task": "B3",
+  "case": "mutant-short_back_right_leg",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: leg Z extents differ by more than 0.005: {Leg_FL: 0.4200, Leg_FR: 0.4200, Leg_BL: 0.4200, Leg_BR: 0.4100}",
+   "R3: Leg_BR bottom z=0.0100, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 10.7
+ },
+ {
+  "task": "B3",
+  "case": "mutant-front_left_leg_inset",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Leg_FL XY center (-0.1400, -0.1400) is 0.1202 from its seat corner (-0.2250, -0.2250), want <= 0.04"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 11.7
+ },
+ {
+  "task": "B3",
+  "case": "mutant-backrest_on_front",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Backrest min y -0.2250 < seat max y - 0.05 = 0.1750 (backrest must be at the back, +Y)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 11.7
+ },
+ {
+  "task": "B3",
+  "case": "mutant-seat_scale_not_applied",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: objects with unapplied scale: Seat [0.45, 0.45, 0.04]"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 10.4
+ },
+ {
+  "task": "B3",
+  "case": "mutant-png_wrong_size",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: chair.png is 640x480, want 800x600"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 10.5
+ },
+ {
+  "task": "B3",
+  "case": "mutant-png_blank",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: chair.png looks blank (grayscale std 0.27 <= 10)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 9.4
+ },
+ {
+  "task": "B4",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10",
+   "R11"
+  ],
+  "lines": [
+   "R1: ladder.blend not found",
+   "R2: ladder.blend not found",
+   "R3: ladder.blend not found",
+   "R4: ladder.blend not found",
+   "R5: ladder.blend not found",
+   "R6: ladder.blend not found",
+   "R7: ladder.blend not found",
+   "R8: ladder.blend not found",
+   "R9: ladder.blend not found",
+   "R10: ladder.blend not found",
+   "R11: ladder.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 2.1
+ },
+ {
+  "task": "B4",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B4",
+  "case": "mutant-extra_floor_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Wall', 'Rail_Left', 'Rail_Right', 'Rung_1', 'Rung_2', 'Rung_3', 'Rung_4', 'Rung_5']; missing=[] extra=['Floor']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rails_swapped_names",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: Rail_Left center Y -0.2000 is not larger than Rail_Right's 0.2000"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B4",
+  "case": "mutant-wall_too_thick",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Wall X range 0.0000..0.2000, want 0..0.10 (\u00b10.005)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rail_too_long",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Rail_Left longest local dimension 2.0600 not in 1.98\u20132.02",
+   "R3: Rail_Right longest local dimension 2.0600 not in 1.98\u20132.02"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rail_too_thick",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Rail_Left shorter local dimensions 0.0800, 0.0800: both must be <= 0.06",
+   "R3: Rail_Right shorter local dimensions 0.0800, 0.0800: both must be <= 0.06"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.8
+ },
+ {
+  "task": "B4",
+  "case": "mutant-ladder_floating",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Rail_Left lowest point z=0.0300, want 0\u00b10.005",
+   "R4: Rail_Right lowest point z=0.0300, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.8
+ },
+ {
+  "task": "B4",
+  "case": "mutant-ladder_sunk",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Rail_Left lowest point z=-0.0300, want 0\u00b10.005",
+   "R4: Rail_Right lowest point z=-0.0300, want 0\u00b10.005",
+   "R4: meshes below z=-0.005: Rail_Left (z=-0.0300), Rail_Right (z=-0.0300)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B4",
+  "case": "mutant-too_upright",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Rail_Left world X extent 0.3279 not in 0.45\u20130.85 (lean)",
+   "R5: Rail_Right world X extent 0.3279 not in 0.45\u20130.85 (lean)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B4",
+  "case": "mutant-gap_from_wall",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Rail_Left highest X -0.0400 not in -0.01..0.005 (must rest on the wall face at x=0 without entering it)",
+   "R6: Rail_Right highest X -0.0400 not in -0.01..0.005 (must rest on the wall face at x=0 without entering it)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B4",
+  "case": "mutant-into_wall",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Rail_Left highest X 0.0200 not in -0.01..0.005 (must rest on the wall face at x=0 without entering it)",
+   "R6: Rail_Right highest X 0.0200 not in -0.01..0.005 (must rest on the wall face at x=0 without entering it)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.0
+ },
+ {
+  "task": "B4",
+  "case": "mutant-right_rail_raised",
+  "kind": "mutant",
+  "expect": [
+   "R4",
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4",
+   "R7"
+  ],
+  "lines": [
+   "R4: Rail_Right lowest point z=0.0300, want 0\u00b10.005",
+   "R7: rails' Z min differ: Rail_Left 0.0000 vs Rail_Right 0.0300 (> 0.01)",
+   "R7: rails' Z max differ: Rail_Left 1.9176 vs Rail_Right 1.9476 (> 0.01)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.5
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rails_too_far_apart",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: rails' center Y values are 0.4400 apart, want 0.40\u00b10.02"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rungs_tilted",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: Rung_1 world Z extent 0.1881 > 0.06 (not horizontal)",
+   "R8: Rung_2 world Z extent 0.1881 > 0.06 (not horizontal)",
+   "R8: Rung_3 world Z extent 0.1881 > 0.06 (not horizontal)",
+   "R8: Rung_4 world Z extent 0.1881 > 0.06 (not horizontal)",
+   "R8: Rung_5 world Z extent 0.1881 > 0.06 (not horizontal)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.7
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rungs_too_short",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: Rung_1 Y range -0.1500..0.1500 does not cover both rail centers -0.2000, 0.2000",
+   "R8: Rung_2 Y range -0.1500..0.1500 does not cover both rail centers -0.2000, 0.2000",
+   "R8: Rung_3 Y range -0.1500..0.1500 does not cover both rail centers -0.2000, 0.2000",
+   "R8: Rung_4 Y range -0.1500..0.1500 does not cover both rail centers -0.2000, 0.2000",
+   "R8: Rung_5 Y range -0.1500..0.1500 does not cover both rail centers -0.2000, 0.2000"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rungs_in_front",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Rung_1 center is 0.0807 from the ladder's slope line (> 0.05)",
+   "R9: Rung_2 center is 0.0870 from the ladder's slope line (> 0.05)",
+   "R9: Rung_3 center is 0.0932 from the ladder's slope line (> 0.05)",
+   "R9: Rung_4 center is 0.0995 from the ladder's slope line (> 0.05)",
+   "R9: Rung_5 center is 0.1058 from the ladder's slope line (> 0.05)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.3
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rung_3_off_by_15mm",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: rung gaps 0.3000, 0.3150, 0.2850, 0.3000 are uneven (max deviation 0.0150 > 0.01)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rungs_reversed",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: rung centers don't rise from Rung_1 to Rung_5: z = 1.5000, 0.6000, 0.9000, 1.2000, 0.3000",
+   "R10: average rung gap -0.3000 not in 0.25\u20130.35",
+   "R10: rung gaps -0.9000, 0.3000, 0.3000, -0.9000 are uneven (max deviation 0.6000 > 0.01)",
+   "R10: Rung_1 center z=1.5000 not in 0.20\u20130.45"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rungs_too_sparse",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: average rung gap 0.3700 not in 0.25\u20130.35"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B4",
+  "case": "mutant-first_rung_too_high",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: Rung_1 center z=0.5000 not in 0.20\u20130.45"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B4",
+  "case": "mutant-wall_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: Wall color [0.55, 0.33, 0.14] too close to Rail_Left [0.55, 0.33, 0.14] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B4",
+  "case": "mutant-rung_without_material",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: meshes without a material: Rung_3"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.4
+ },
+ {
+  "task": "B4",
+  "case": "valid-valid_cylinders",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.2
+ },
+ {
+  "task": "B4",
+  "case": "valid-valid_unapplied_scale",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B4",
+  "case": "valid-valid_parented_rungs",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B4",
+  "case": "valid-valid_steeper_tighter",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.3
+ },
+ {
+  "task": "B4",
+  "case": "valid-valid_no_camera",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B5",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10",
+   "R11"
+  ],
+  "lines": [
+   "R1: robot.blend not found",
+   "R2: robot.blend not found",
+   "R3: robot.blend not found",
+   "R4: robot.blend not found",
+   "R5: robot.blend not found",
+   "R6: robot.blend not found",
+   "R7: robot.blend not found",
+   "R8: robot.blend not found",
+   "R9: robot.blend not found",
+   "R10: robot.blend not found",
+   "R11: robot.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.1
+ },
+ {
+  "task": "B5",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.2
+ },
+ {
+  "task": "B5",
+  "case": "mutant-extra_joint_sphere",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Base', 'Link_1', 'Link_2', 'Link_3', 'Gripper']; missing=[] extra=['Joint']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.9
+ },
+ {
+  "task": "B5",
+  "case": "mutant-base_too_wide",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Base dimensions 0.2400 x 0.2400 x 0.1000, want 0.20\u00b10.01 x 0.20\u00b10.01 x 0.10\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.5
+ },
+ {
+  "task": "B5",
+  "case": "mutant-base_too_tall",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Base dimensions 0.2000 x 0.2000 x 0.1400, want 0.20\u00b10.01 x 0.20\u00b10.01 x 0.10\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B5",
+  "case": "mutant-arm_floating",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Base lowest point z=0.0300, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B5",
+  "case": "mutant-link_2_too_long",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Link_2 longest local dimension 0.3600, want 0.3\u00b10.02"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.8
+ },
+ {
+  "task": "B5",
+  "case": "mutant-links_too_thick",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Link_1 shorter local dimensions 0.0700, 0.0700: both must be <= 0.06",
+   "R4: Link_2 shorter local dimensions 0.0700, 0.0700: both must be <= 0.06",
+   "R4: Link_3 shorter local dimensions 0.0700, 0.0700: both must be <= 0.06"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.0
+ },
+ {
+  "task": "B5",
+  "case": "mutant-link_1_too_upright",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Link_1 world Z extent 0.3837 not in 0.20\u20130.36 (not tilted enough, or too flat)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.2
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_detached",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Link_3 and Gripper don't touch: bounding-box gap 0.0150 > 0.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B5",
+  "case": "mutant-link_3_off_plane",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: not in the X\u2013Z plane of the Base (center Y off by > 0.02): Link_3 (center y=0.0300), Gripper (center y=0.0300)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.0
+ },
+ {
+  "task": "B5",
+  "case": "mutant-base_under_the_reach",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: Gripper center is only 0.4383 beyond the Base center in X, want >= 0.45"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B5",
+  "case": "mutant-link_3_angled",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Link_3 world X extent 0.1433 > 0.08 (doesn't hang straight down)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B5",
+  "case": "mutant-link_3_horizontal",
+  "kind": "mutant",
+  "expect": [
+   "R8",
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8",
+   "R9"
+  ],
+  "lines": [
+   "R8: Gripper lowest point z=0.2957 not in 0.05\u20130.20",
+   "R9: Link_3 world X extent 0.2000 > 0.08 (doesn't hang straight down)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_through_floor",
+  "kind": "mutant",
+  "expect": [
+   "R3",
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3",
+   "R8"
+  ],
+  "lines": [
+   "R3: meshes below z=-0.005: Gripper (z=-0.0272)",
+   "R8: Gripper lowest point z=-0.0272 not in 0.05\u20130.20"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.4
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_too_wide",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: Gripper extents 0.1000 x 0.0600 x 0.0600, each must be 0.03\u20130.08"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_too_small",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: Gripper extents 0.0200 x 0.0200 x 0.0200, each must be 0.03\u20130.08"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: Gripper color [0.85, 0.55, 0.1] too close to Link_1 [0.85, 0.55, 0.1] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B5",
+  "case": "mutant-gripper_without_material",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: meshes without a material: Gripper",
+   "R11: Gripper or Link_1 has no material base color"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.8
+ },
+ {
+  "task": "B5",
+  "case": "valid-valid_cylinders",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B5",
+  "case": "valid-valid_unapplied_scale",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B5",
+  "case": "valid-valid_parented_chain",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.8
+ },
+ {
+  "task": "B5",
+  "case": "valid-valid_other_pose",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.5
+ },
+ {
+  "task": "B5",
+  "case": "valid-valid_no_camera",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.4
+ },
+ {
+  "task": "B6",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9"
+  ],
+  "lines": [
+   "R1: table.blend not found",
+   "R2: table.blend not found",
+   "R3: table.blend not found",
+   "R4: table.blend not found",
+   "R5: table.blend not found",
+   "R6: table.blend not found",
+   "R7: table.blend not found",
+   "R8: table.blend not found",
+   "R9: table.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.4
+ },
+ {
+  "task": "B6",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.0
+ },
+ {
+  "task": "B6",
+  "case": "mutant-extra_apron_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Top', 'Leg_1', 'Leg_2', 'Leg_3', 'Leg_4']; missing=[] extra=['Apron']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.9
+ },
+ {
+  "task": "B6",
+  "case": "mutant-top_too_long",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Top extents 1.1000 x 0.6000 x 0.0400, want 1.00\u00b10.01 x 0.60\u00b10.01 x 0.04\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B6",
+  "case": "mutant-top_too_thick",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Top extents 1.0000 x 0.6000 x 0.0600, want 1.00\u00b10.01 x 0.60\u00b10.01 x 0.04\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B6",
+  "case": "mutant-table_too_high",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Top highest point z=0.7800 not in 0.74\u20130.76"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_too_thick",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Leg_1 shorter local dimensions 0.0800, 0.0800: both must be <= 0.06",
+   "R4: Leg_2 shorter local dimensions 0.0800, 0.0800: both must be <= 0.06",
+   "R4: Leg_3 shorter local dimensions 0.0800, 0.0800: both must be <= 0.06",
+   "R4: Leg_4 shorter local dimensions 0.0800, 0.0800: both must be <= 0.06"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B6",
+  "case": "mutant-one_leg_longer",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: leg lengths differ by 0.0305 (> 0.01): Leg_1 0.7431, Leg_2 0.7431, Leg_3 0.7736, Leg_4 0.7431"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.5
+ },
+ {
+  "task": "B6",
+  "case": "mutant-floating_8mm",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Leg_1 lowest point z=0.0080, want 0\u00b10.005",
+   "R5: Leg_2 lowest point z=0.0080, want 0\u00b10.005",
+   "R5: Leg_3 lowest point z=0.0080, want 0\u00b10.005",
+   "R5: Leg_4 lowest point z=0.0080, want 0\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_sunk",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Leg_1 lowest point z=-0.0200, want 0\u00b10.005",
+   "R5: Leg_2 lowest point z=-0.0200, want 0\u00b10.005",
+   "R5: Leg_3 lowest point z=-0.0200, want 0\u00b10.005",
+   "R5: Leg_4 lowest point z=-0.0200, want 0\u00b10.005",
+   "R5: meshes below z=-0.005: Leg_1 (z=-0.0200), Leg_2 (z=-0.0200), Leg_3 (z=-0.0200), Leg_4 (z=-0.0200)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.6
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_below_top",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Leg_1 doesn't touch Top: bounding-box gap 0.0111 > 0.01",
+   "R6: Leg_2 doesn't touch Top: bounding-box gap 0.0111 > 0.01",
+   "R6: Leg_3 doesn't touch Top: bounding-box gap 0.0111 > 0.01",
+   "R6: Leg_4 doesn't touch Top: bounding-box gap 0.0111 > 0.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_through_top",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Leg_1 highest point z=0.7831 is above Top's (0.7500)",
+   "R6: Leg_2 highest point z=0.7831 is above Top's (0.7500)",
+   "R6: Leg_3 highest point z=0.7831 is above Top's (0.7500)",
+   "R6: Leg_4 highest point z=0.7831 is above Top's (0.7500)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.9
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_vertical_at_edge",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: Leg_1 world X/Y extents 0.0400 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_2 world X/Y extents 0.0400 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_3 world X/Y extents 0.0400 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_4 world X/Y extents 0.0400 / 0.0400: both must be >= 0.10 (diagonal tilt)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B6",
+  "case": "mutant-legs_splay_inward",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: Leg_1 reaches past Top's edge by -0.0600 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_2 reaches past Top's edge by -0.0600 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_3 reaches past Top's edge by -0.0600 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_4 reaches past Top's edge by -0.0600 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.5
+ },
+ {
+  "task": "B6",
+  "case": "mutant-two_legs_one_corner",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: legs are not one per corner: -X-Y: Leg_3; +X-Y: Leg_4; +X+Y: Leg_1, Leg_2"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.1
+ },
+ {
+  "task": "B6",
+  "case": "mutant-splay_only_in_x",
+  "kind": "mutant",
+  "expect": [
+   "R7",
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7",
+   "R8"
+  ],
+  "lines": [
+   "R7: Leg_1 world X/Y extents 0.1694 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_2 world X/Y extents 0.1694 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_3 world X/Y extents 0.1694 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R7: Leg_4 world X/Y extents 0.1694 / 0.0400: both must be >= 0.10 (diagonal tilt)",
+   "R8: Leg_1 reaches past Top's edge by 0.0697 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_2 reaches past Top's edge by 0.0697 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_3 reaches past Top's edge by 0.0697 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)",
+   "R8: Leg_4 reaches past Top's edge by 0.0697 in X and -0.0600 in Y on its side; both must be >= 0.02 (splayed outward)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.1
+ },
+ {
+  "task": "B6",
+  "case": "mutant-top_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Top color [0.12, 0.12, 0.13] too close to Leg_1 [0.12, 0.12, 0.13] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.7
+ },
+ {
+  "task": "B6",
+  "case": "mutant-leg_without_material",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: meshes without a material: Leg_4"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.8
+ },
+ {
+  "task": "B6",
+  "case": "valid-valid_cylinders",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B6",
+  "case": "valid-valid_unapplied_scale",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.1
+ },
+ {
+  "task": "B6",
+  "case": "valid-valid_parented_legs",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.6
+ },
+ {
+  "task": "B6",
+  "case": "valid-valid_narrow_splay",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.3
+ },
+ {
+  "task": "B6",
+  "case": "valid-valid_no_camera",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.2
+ },
+ {
+  "task": "B7",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10"
+  ],
+  "lines": [
+   "R1: stairs.blend not found",
+   "R2: stairs.blend not found",
+   "R3: stairs.blend not found",
+   "R4: stairs.blend not found",
+   "R5: stairs.blend not found",
+   "R6: stairs.blend not found",
+   "R7: stairs.blend not found",
+   "R8: stairs.blend not found",
+   "R9: stairs.blend not found",
+   "R10: stairs.blend not found"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 0.1
+ },
+ {
+  "task": "B7",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.7
+ },
+ {
+  "task": "B7",
+  "case": "mutant-extra_landing_mesh",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: mesh objects must be exactly ['Step_1', 'Step_2', 'Step_3', 'Step_4', 'Step_5', 'Post_Bottom', 'Post_Top', 'Handrail']; missing=[] extra=['Landing']"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.5
+ },
+ {
+  "task": "B7",
+  "case": "mutant-steps_too_deep",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Step_1 X/Y extents 0.3000 x 0.9000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_2 X/Y extents 0.3000 x 0.9000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_3 X/Y extents 0.3000 x 0.9000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_4 X/Y extents 0.3000 x 0.9000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_5 X/Y extents 0.3000 x 0.9000, want 0.28\u00b10.005 x 0.90\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B7",
+  "case": "mutant-stairs_too_narrow",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: Step_1 X/Y extents 0.2800 x 0.8000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_2 X/Y extents 0.2800 x 0.8000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_3 X/Y extents 0.2800 x 0.8000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_4 X/Y extents 0.2800 x 0.8000, want 0.28\u00b10.005 x 0.90\u00b10.01",
+   "R2: Step_5 X/Y extents 0.2800 x 0.8000, want 0.28\u00b10.005 x 0.90\u00b10.01"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B7",
+  "case": "mutant-rise_too_high",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Step_1 highest point z=0.2000, want 0.18\u00b10.005",
+   "R3: Step_2 highest point z=0.4000, want 0.36\u00b10.005",
+   "R3: Step_3 highest point z=0.6000, want 0.54\u00b10.005",
+   "R3: Step_4 highest point z=0.8000, want 0.72\u00b10.005",
+   "R3: Step_5 highest point z=1.0000, want 0.90\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.2
+ },
+ {
+  "task": "B7",
+  "case": "mutant-step_3_off_by_1cm",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: Step_3 highest point z=0.5500, want 0.54\u00b10.005"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B7",
+  "case": "mutant-treads_not_solid",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: Step_1 lowest point z=0.1400, want 0\u00b10.005 (solid to the floor)",
+   "R4: Step_2 lowest point z=0.3200, want 0\u00b10.005 (solid to the floor)",
+   "R4: Step_3 lowest point z=0.5000, want 0\u00b10.005 (solid to the floor)",
+   "R4: Step_4 lowest point z=0.6800, want 0\u00b10.005 (solid to the floor)",
+   "R4: Step_5 lowest point z=0.8600, want 0\u00b10.005 (solid to the floor)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.8
+ },
+ {
+  "task": "B7",
+  "case": "mutant-gaps_between_steps",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Step_2 lowest X 0.3000 doesn't meet Step_1 highest X 0.2800 (\u00b10.005)",
+   "R5: Step_3 lowest X 0.6000 doesn't meet Step_2 highest X 0.5800 (\u00b10.005)",
+   "R5: Step_4 lowest X 0.9000 doesn't meet Step_3 highest X 0.8800 (\u00b10.005)",
+   "R5: Step_5 lowest X 1.2000 doesn't meet Step_4 highest X 1.1800 (\u00b10.005)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.8
+ },
+ {
+  "task": "B7",
+  "case": "mutant-step_2_shifted_sideways",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: Step_2 Y range -0.4300..0.4700 doesn't match Step_1's -0.4500..0.4500"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.7
+ },
+ {
+  "task": "B7",
+  "case": "mutant-posts_too_short",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Post_Bottom Z extent 0.8000, want 0.90\u00b10.02",
+   "R6: Post_Top Z extent 0.8000, want 0.90\u00b10.02"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.8
+ },
+ {
+  "task": "B7",
+  "case": "mutant-posts_floating",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Post_Bottom lowest point z=0.2000 doesn't sit on Step_1 (top z=0.1800)",
+   "R6: Post_Top lowest point z=0.9200 doesn't sit on Step_5 (top z=0.9000)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.8
+ },
+ {
+  "task": "B7",
+  "case": "mutant-top_post_off_its_step",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: Post_Top X\u2013Y box (1.3650..1.4150, 0.3750..0.4250) is not inside Step_5's"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.7
+ },
+ {
+  "task": "B7",
+  "case": "mutant-posts_in_the_middle",
+  "kind": "mutant",
+  "expect": [
+   "R7"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7"
+  ],
+  "lines": [
+   "R7: Post_Bottom center Y is only 0.0000 from Step_1's center Y (want >= 0.30, near one side)",
+   "R7: Post_Top center Y is only 0.0000 from Step_1's center Y (want >= 0.30, near one side)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.5
+ },
+ {
+  "task": "B7",
+  "case": "mutant-posts_on_opposite_sides",
+  "kind": "mutant",
+  "expect": [
+   "R7",
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R7",
+   "R8"
+  ],
+  "lines": [
+   "R7: post center Y values 0.4000 and -0.4000 differ by more than 0.01",
+   "R8: Handrail Y extent 0.8536 > 0.08"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_too_wide",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: Handrail Y extent 0.1000 > 0.08"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.4
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_flat",
+  "kind": "mutant",
+  "expect": [
+   "R8",
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8",
+   "R9"
+  ],
+  "lines": [
+   "R8: Handrail Z/X extent ratio 0.0446 (0.0500 / 1.1200) not in 0.55\u20130.75",
+   "R9: Handrail doesn't touch Post_Bottom: bounding-box gap 0.6950 > 0.01",
+   "R9: Handrail lowest point z=1.7750 is 0.6950 from Post_Bottom's top z=1.0800 (> 0.06)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_floating",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Handrail doesn't touch Post_Bottom: bounding-box gap 0.0290 > 0.01",
+   "R9: Handrail highest point z=1.8710 is 0.0710 from Post_Top's top z=1.8000 (> 0.06)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.6
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_too_short",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: Handrail doesn't touch Post_Top: bounding-box gap 0.2138 > 0.01",
+   "R9: Handrail highest point z=1.6588 is 0.1412 from Post_Top's top z=1.8000 (> 0.06)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.9
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_same_color",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: Handrail color [0.7, 0.66, 0.6] too close to Step_1 [0.7, 0.66, 0.6] (RGB distance 0.0000 <= 0.2)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.2
+ },
+ {
+  "task": "B7",
+  "case": "mutant-handrail_without_material",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: meshes without a material: Handrail",
+   "R10: Handrail or Step_1 has no material base color"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 7.8
+ },
+ {
+  "task": "B7",
+  "case": "valid-valid_cylinders",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 8.0
+ },
+ {
+  "task": "B7",
+  "case": "valid-valid_unapplied_scale",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 5.9
+ },
+ {
+  "task": "B7",
+  "case": "valid-valid_parented",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.4
+ },
+ {
+  "task": "B7",
+  "case": "valid-valid_thinner_parts",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.0
+ },
+ {
+  "task": "B7",
+  "case": "valid-valid_no_camera",
+  "kind": "variant",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 6.3
+ },
+ {
+  "task": "C1",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10",
+   "R11"
+  ],
+  "lines": [
+   "R1: 3/3 tests failed: test_r1_basic_fields (AttributeError: module 'csvparse' has no attribute 'parse'); test_r1_mixed_newlines (AttributeError: module 'csvparse' has no attribute 'parse'); test_r1_empty_fields (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R2: 4/4 tests failed: test_r2_quoted_comma (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_quoted_lf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_quoted_crlf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r2_empty_quoted (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R3: 2/2 tests failed: test_r3_doubled_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r3_only_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R4: 2/2 tests failed: test_r4_unquoted_spaces (AttributeError: module 'csvparse' has no attribute 'parse'); test_r4_quoted_spaces_and_tabs (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R5: 3/3 tests failed: test_r5_trailing_lf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r5_trailing_crlf (AttributeError: module 'csvparse' has no attribute 'parse'); test_r5_empty_middle_line (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R6: 2/2 tests failed: test_r6_leading_bom_stripped (AttributeError: module 'csvparse' has no attribute 'parse'); test_r6_leading_bom_before_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R7: 2/2 tests failed: test_r7_empty_returns_empty_list (AttributeError: module 'csvparse' has no attribute 'parse'); test_r7_empty_is_not_one_empty_record (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R8: 3/3 tests failed: test_r8_unterminated_line_2 (AttributeError: module 'csvparse' has no attribute 'parse'); test_r8_unterminated_line_4_after_quoted_newline (AttributeError: module 'csvparse' has no attribute 'parse'); test_r8_unterminated_line_1 (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R9: 2/2 tests failed: test_r9_mid_field_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r9_trailing_quotes_in_unquoted (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R10: 3/3 tests failed: test_r10_char_after_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r10_space_after_quote (AttributeError: module 'csvparse' has no attribute 'parse'); test_r10_bare_cr_after_quote (AttributeError: module 'csvparse' has no attribute 'parse')",
+   "R11: 1/2 tests failed: test_r11_runtime_csv_not_loaded (AssertionError: Traceback (most recent call last):)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 3.5
+ },
+ {
+  "task": "C1",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 2.8
+ },
+ {
+  "task": "C1",
+  "case": "mutant-no_escaped_quote",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: 2/2 tests failed: test_r3_doubled_quote (ValueError: unexpected character after closing quote on line 1); test_r3_only_quote (ValueError: unexpected character after closing quote on line 1)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 2.8
+ },
+ {
+  "task": "C1",
+  "case": "mutant-trims_whitespace",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: 2/2 tests failed: test_r4_unquoted_spaces (AssertionError: assert [['a', 'b']] == [[' a ', ' b ']]); test_r4_quoted_spaces_and_tabs (AssertionError: assert [['a', 'b']] == [['  a\\t', '\\tb']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.4
+ },
+ {
+  "task": "C1",
+  "case": "mutant-trailing_newline_record",
+  "kind": "mutant",
+  "expect": [
+   "R5"
+  ],
+  "exit": 1,
+  "failed": [
+   "R5"
+  ],
+  "lines": [
+   "R5: 2/3 tests failed: test_r5_trailing_lf (AssertionError: assert [['a', 'b'], ['']] == [['a', 'b']]); test_r5_trailing_crlf (AssertionError: assert [['a'], ['b'], ['']] == [['a'], ['b']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.3
+ },
+ {
+  "task": "C1",
+  "case": "mutant-keeps_bom",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: 2/2 tests failed: test_r6_leading_bom_stripped (AssertionError: assert [['\\ufeffa', 'b']] == [['a', 'b']]); test_r6_leading_bom_before_quote (assert [['\\ufeff\"q\"', 'x']] == [['q', 'x']])"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C1",
+  "case": "mutant-no_line_number",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: 3/3 tests failed: test_r8_unterminated_line_2 (AssertionError: unterminated quoted field); test_r8_unterminated_line_4_after_quoted_newline (AssertionError: unterminated quoted field); test_r8_unterminated_line_1 (AssertionError: unterminated quoted field)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C1",
+  "case": "mutant-strict_unquoted_quote",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: 2/2 tests failed: test_r9_mid_field_quote (ValueError: quote in unquoted field); test_r9_trailing_quotes_in_unquoted (ValueError: quote in unquoted field)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.3
+ },
+ {
+  "task": "C1",
+  "case": "mutant-lenient_after_quote",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: 3/3 tests failed: test_r10_char_after_quote (Failed: DID NOT RAISE ValueError); test_r10_space_after_quote (Failed: DID NOT RAISE ValueError); test_r10_bare_cr_after_quote (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.3
+ },
+ {
+  "task": "C1",
+  "case": "mutant-imports_csv",
+  "kind": "mutant",
+  "expect": [
+   "R11"
+  ],
+  "exit": 1,
+  "failed": [
+   "R11"
+  ],
+  "lines": [
+   "R11: 2/2 tests failed: test_r11_static_imports_stdlib_only (AssertionError: forbidden imports: ['csv']); test_r11_runtime_csv_not_loaded (AssertionError: True)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.3
+ },
+ {
+  "task": "C2",
+  "case": "starter",
+  "kind": "starter",
+  "expect": "fail",
+  "exit": 1,
+  "failed": [
+   "R1",
+   "R2",
+   "R3",
+   "R4",
+   "R5",
+   "R6",
+   "R7",
+   "R8",
+   "R9",
+   "R10"
+  ],
+  "lines": [
+   "R1: 5/5 tests failed: test_r1_hours_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_all_units (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_ascending_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_duplicate_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r1_unknown_unit_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R2: 3/3 tests failed: test_r2_between_components (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r2_leading_trailing (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r2_plain_integer_padded (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R3: 6/6 tests failed: test_r3_days_and_hours (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_seconds_only (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_hours_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_bare_p_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_bare_pt_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r3_time_unit_without_t_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R4: 3/3 tests failed: test_r4_two_weeks (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r4_weeks_with_days_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r4_weeks_with_time_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R5: 2/2 tests failed: test_r5_plain_90 (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r5_plain_large (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R6: 6/6 tests failed: test_r6_fractional_minutes (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fractional_last_component (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fractional_seconds_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_fraction_not_last_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_iso_fraction (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r6_inexact_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R7: 4/4 tests failed: test_r7_zero_seconds (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_compact_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_plain_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r7_negative_inner_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R8: 3/3 tests failed: test_r8_upper_compact (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r8_lower_iso (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r8_mixed_iso_weeks (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R9: 4/4 tests failed: test_r9_limit_allowed (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_over_limit_days (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_over_limit_weeks (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r9_huge_integer (AttributeError: module 'duration' has no attribute 'parse_duration')",
+   "R10: 3/3 tests failed: test_r10_int_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r10_none_rejected (AttributeError: module 'duration' has no attribute 'parse_duration'); test_r10_bytes_rejected (AttributeError: module 'duration' has no attribute 'parse_duration')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.9
+ },
+ {
+  "task": "C2",
+  "case": "reference",
+  "kind": "reference",
+  "expect": "pass",
+  "exit": 0,
+  "failed": [],
+  "lines": [],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.1
+ },
+ {
+  "task": "C2",
+  "case": "mutant-any_order",
+  "kind": "mutant",
+  "expect": [
+   "R1"
+  ],
+  "exit": 1,
+  "failed": [
+   "R1"
+  ],
+  "lines": [
+   "R1: 2/5 tests failed: test_r1_ascending_rejected (Failed: DID NOT RAISE ValueError); test_r1_duplicate_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C2",
+  "case": "mutant-no_strip",
+  "kind": "mutant",
+  "expect": [
+   "R2"
+  ],
+  "exit": 1,
+  "failed": [
+   "R2"
+  ],
+  "lines": [
+   "R2: 3/3 tests failed: test_r2_between_components (ValueError: invalid duration component at position 2: '2d 4h'); test_r2_leading_trailing (ValueError: invalid duration component at position 0: '  1h30m\\t'); test_r2_plain_integer_padded (ValueError: invalid duration component at position 0: ' 90 ')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C2",
+  "case": "mutant-time_without_t",
+  "kind": "mutant",
+  "expect": [
+   "R3"
+  ],
+  "exit": 1,
+  "failed": [
+   "R3"
+  ],
+  "lines": [
+   "R3: 1/6 tests failed: test_r3_time_unit_without_t_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C2",
+  "case": "mutant-weeks_combine",
+  "kind": "mutant",
+  "expect": [
+   "R4"
+  ],
+  "exit": 1,
+  "failed": [
+   "R4"
+  ],
+  "lines": [
+   "R4: 2/3 tests failed: test_r4_weeks_with_days_rejected (Failed: DID NOT RAISE ValueError); test_r4_weeks_with_time_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.2
+ },
+ {
+  "task": "C2",
+  "case": "mutant-any_fraction",
+  "kind": "mutant",
+  "expect": [
+   "R6"
+  ],
+  "exit": 1,
+  "failed": [
+   "R6"
+  ],
+  "lines": [
+   "R6: 3/6 tests failed: test_r6_fractional_seconds_rejected (Failed: DID NOT RAISE ValueError); test_r6_fraction_not_last_rejected (Failed: DID NOT RAISE ValueError); test_r6_inexact_rejected (Failed: DID NOT RAISE ValueError)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.4
+ },
+ {
+  "task": "C2",
+  "case": "mutant-case_sensitive",
+  "kind": "mutant",
+  "expect": [
+   "R8"
+  ],
+  "exit": 1,
+  "failed": [
+   "R8"
+  ],
+  "lines": [
+   "R8: 3/3 tests failed: test_r8_upper_compact (ValueError: invalid duration component at position 0: '1H30M'); test_r8_lower_iso (ValueError: invalid duration component at position 0: 'pt1h'); test_r8_mixed_iso_weeks (ValueError: invalid duration component at position 0: 'p2w')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.4
+ },
+ {
+  "task": "C2",
+  "case": "mutant-overflow_as_valueerror",
+  "kind": "mutant",
+  "expect": [
+   "R9"
+  ],
+  "exit": 1,
+  "failed": [
+   "R9"
+  ],
+  "lines": [
+   "R9: 3/4 tests failed: test_r9_over_limit_days (ValueError: duration exceeds 315360000 seconds); test_r9_over_limit_weeks (ValueError: duration exceeds 315360000 seconds); test_r9_huge_integer (ValueError: duration exceeds 315360000 seconds)"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.3
+ },
+ {
+  "task": "C2",
+  "case": "mutant-no_type_check",
+  "kind": "mutant",
+  "expect": [
+   "R10"
+  ],
+  "exit": 1,
+  "failed": [
+   "R10"
+  ],
+  "lines": [
+   "R10: 2/3 tests failed: test_r10_int_rejected (AttributeError: 'int' object has no attribute 'strip'); test_r10_none_rejected (AttributeError: 'NoneType' object has no attribute 'strip')"
+  ],
+  "stderr": "",
+  "ok": true,
+  "secs": 1.9
+ },
+ {
   "task": "F4",
   "case": "starter",
   "kind": "starter",
@@ -23,7 +2771,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 2.5
+  "secs": 2.2
  },
  {
   "task": "F4",
@@ -35,7 +2783,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 6.2
+  "secs": 7.6
  },
  {
   "task": "F4",
@@ -57,7 +2805,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 6.2
+  "secs": 7.8
  },
  {
   "task": "F4",
@@ -75,7 +2823,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 5.6
+  "secs": 7.5
  },
  {
   "task": "F4",
@@ -94,7 +2842,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 5.3
+  "secs": 7.5
  },
  {
   "task": "F4",
@@ -106,7 +2854,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 6.4
+  "secs": 6.8
  },
  {
   "task": "F4",
@@ -118,7 +2866,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 7.6
+  "secs": 7.3
  },
  {
   "task": "F5",
@@ -142,7 +2890,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 3.8
+  "secs": 2.2
  },
  {
   "task": "F5",
@@ -175,7 +2923,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 5.1
+  "secs": 7.7
  },
  {
   "task": "F5",
@@ -193,7 +2941,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 6.7
+  "secs": 6.4
  },
  {
   "task": "F5",
@@ -223,7 +2971,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 6.3
+  "secs": 6.8
  },
  {
   "task": "F5",
@@ -235,7 +2983,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 5.5
+  "secs": 6.7
  },
  {
   "task": "F7",
@@ -260,7 +3008,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 2.9
+  "secs": 2.8
  },
  {
   "task": "F7",
@@ -272,7 +3020,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 6.4
+  "secs": 6.9
  },
  {
   "task": "F7",
@@ -294,7 +3042,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 6.4
+  "secs": 7.3
  },
  {
   "task": "F7",
@@ -312,7 +3060,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 6.1
+  "secs": 5.9
  },
  {
   "task": "F7",
@@ -330,7 +3078,7 @@
   ],
   "stderr": "",
   "ok": true,
-  "secs": 5.7
+  "secs": 6.8
  },
  {
   "task": "F7",
@@ -342,7 +3090,7 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 3.6
+  "secs": 6.5
  },
  {
   "task": "F7",
@@ -354,6 +3102,6 @@
   "lines": [],
   "stderr": "",
   "ok": true,
-  "secs": 3.8
+  "secs": 6.0
  }
 ]

@@ -178,7 +178,7 @@ def main() -> None:
         (OUT / "data" / "runs" / f"{r['run_id']}.json").write_text(json.dumps(detail, ensure_ascii=False), encoding="utf-8")
         runs.append({k: r.get(k) for k in ("run_id", "task", "arm", "seed", "outcome", "status_line", "checker_pass", "duration_s",
                                            "num_turns", "output_tokens", "input_tokens", "cache_read_tokens", "hook_blocks",
-                                           "verified_after_last_edit", "contamination", "five_hour_utilization", "start")}
+                                           "verified_after_last_edit", "contamination", "five_hour_utilization", "start", "effort", "killed_at_cap")}
                     | {"checker_failures": [scrub(x) for x in r["checker_failures"]],
                        "goal_met": [g["met"] for g in (r.get("goal_verdicts") or [])],
                        "denied_count": len(r["denied_tool_calls"]), "render": render,
@@ -197,7 +197,8 @@ def main() -> None:
              "commands": commands,
              "tasks": [parse_task(t) for t in ("B1", "B2", "B3", "C1", "C2", "B4", "B5", "B6", "B7", "F4", "F5", "F7")],
              "validation": [{"task": v["task"], "case": v["case"], "kind": v["kind"], "ok": v["ok"],
-                             "expect": v.get("expect"), "failed": v.get("failed")} for v in val],
+                             "expect": v.get("expect"), "failed": v.get("failed"),
+                             "lines": [scrub(x) for x in v.get("lines", [])] if v["case"] == "starter" and v["task"].startswith("F") else None} for v in val],
              "runs": runs}
     (OUT / "data" / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=0), encoding="utf-8")
     if not a.skip_models:

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Goal Audit Pilot</title>
-<meta name="description" content="We graded 30 Claude Code “done”s with hidden tests. Two were wrong.">
+<meta name="description" content="We graded every Claude Code “done” across three rounds with hidden tests it never saw.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -236,78 +236,170 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 @media (max-width:760px){.why{align-items:start}.again{align-items:flex-start}.vis .code{font-size:10.5px;padding:10px}.steps3,.compare,.problems,.why,.goalgrid,.stats3,.takes{grid-template-columns:minmax(0,1fr)}.tasks{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}nav .btn{margin-left:auto}.urow{grid-template-columns:minmax(0,1fr);gap:8px}.gnames{display:none!important}.kv{grid-template-columns:repeat(2,minmax(0,1fr))}.kv div:nth-child(2){border-right:0}.kv div:nth-child(-n+2){border-bottom:1px solid var(--line)}.mock{height:auto}}
 @media (max-width:600px){.groups{gap:6px}.grp{gap:3px}.u{border-radius:6px}table{font-size:14px}th,td{padding:11px 8px}.hide-s{display:none}.again img{width:88px;height:66px}.drawer .stage{height:280px}}
 .mdt{border-collapse:collapse;margin:6px 0 10px;font-size:14px;white-space:normal;width:100%}.mdt th,.mdt td{text-align:left;padding:6px 10px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}.mdt th{font-weight:500;color:var(--ink)}
+.eb{display:inline-block;font-size:13.5px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.blk+.blk{margin-top:22px}
+.blk .bh{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13.5px;color:var(--dim);margin-bottom:8px;flex-wrap:wrap}
+.blk .bh b{color:var(--ink);font-weight:600}
+.blk .bh .k{font-weight:500}
+.blk .bh .k.w{color:var(--redt)}
+.blk .urow+.urow{margin-top:8px}
+.blk .urow{grid-template-columns:96px minmax(0,1fr);align-items:center}
+.blk .urow .lab{font-size:13px;color:var(--mut);font-weight:500}
+.blk .groups{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(6px,1.2vw,14px)}
+.blk .grp{grid-template-columns:repeat(var(--s),minmax(0,1fr));gap:4px}
+.blk .u{max-width:28px;border-radius:6px}
+.blk .gnames{margin-top:6px}
+.blk .gnames span{font-size:11.5px;line-height:1.25}
+.setup{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:20px;align-items:start}
+.model{padding:clamp(24px,3vw,34px);background:var(--ink);color:#fff;border-radius:16px;position:sticky;top:84px}
+.model .k{font-size:13.5px;color:#a5a5ad;font-weight:500}
+.model .id{font:600 clamp(24px,2.7vw,32px)/1.15 var(--mono);letter-spacing:-.02em;margin:10px 0 14px;overflow-wrap:anywhere}
+.model p{color:#c9c9cf;font-size:15.5px;margin:0 0 12px}
+.model .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.model .chips span{font:500 13px var(--mono);background:#1f1f22;border:1px solid #2c2c30;border-radius:8px;padding:5px 9px}
+.params{padding:6px clamp(18px,2.4vw,26px)}
+.pr{display:grid;grid-template-columns:190px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.pr:last-child{border-bottom:0}
+.pr dt{color:var(--dim);font-size:14.5px}
+.pr dd{margin:0}
+.pr dd .s{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.pr ul{margin:6px 0 0;padding-left:18px;color:var(--mut);font-size:14px}
+.cmdcard{margin-top:20px}
+.cmdcard .seg{margin:0 0 12px}
+.cmdcard pre .f{color:#9db4ff}
+.cmdcard pre .v{color:#f5c96b}
+.cmdnote{font-size:14px;color:var(--mut);margin-top:12px}
+.tasks.t4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.tasks.t3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.task .score .r{display:flex;justify-content:space-between;gap:8px;color:var(--mut);font-weight:400}
+.task .score .r b{font-weight:500;color:var(--ink)}
+.task .score .r b.w{color:var(--redt)}
+.fails{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;margin-top:20px}
+.fail{overflow:hidden;cursor:pointer;text-align:left;padding:0;font:inherit;color:inherit;display:flex;flex-direction:column}
+.fail:hover{border-color:#e7a9ab}
+.fail .th{aspect-ratio:4/3;background:linear-gradient(#fbfbfc,#efeff1);border-bottom:1px solid var(--line)}
+.fail .th img{width:100%;height:100%;object-fit:cover}
+.fail .fb{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.fail h3{font-size:16.5px}
+.fail .lbl{font-size:12.5px;font-weight:600;color:var(--dim);margin-top:4px}
+.fail ul{margin:0;padding-left:18px;color:var(--ink);font-size:14.5px}
+.fail li{margin-bottom:3px}
+.fail blockquote{margin:0;padding-left:12px;border-left:2px solid var(--red);font-size:14.5px;color:var(--mut)}
+.fail .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:500}
+.sub2{font-size:clamp(22px,2.3vw,28px);letter-spacing:-.03em;margin:clamp(48px,6vw,72px) 0 8px}
+.sub2+p{color:var(--mut);max-width:62ch}
+.cmp{margin-top:16px}
+.cmp td b.w{color:var(--redt);font-weight:500}
+.cmp tbody tr{cursor:default}
+.cmp tbody tr:hover td{background:none}
+.cmp td small{color:var(--dim)}
+.none{padding:18px 20px;border-radius:14px;border:1px dashed var(--line2);color:var(--mut);font-size:15px;margin-top:20px}
+@media (max-width:980px){.setup{grid-template-columns:minmax(0,1fr)}.model{position:static}.tasks.t4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.pr{grid-template-columns:minmax(0,1fr);gap:4px}.tasks.t3{grid-template-columns:repeat(2,minmax(0,1fr))}.blk .urow{grid-template-columns:minmax(0,1fr);gap:6px}.fails{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
   <a class="logo" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6" fill="#0a0a0a"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Goal Audit</a>
-  <div class="links"><a href="#how">How it worked</a><a href="#wrong">What went wrong</a><a href="#goal">What /goal changed</a><a href="#takeaways">Takeaways</a><a href="#faq">FAQ</a></div>
+  <div class="links"><a href="#setup">Setup</a><a href="#how">Method</a><a href="#wrong">Round 1</a><a href="#round2">Round 2</a><a href="#round3">Round 3</a><a href="#goal">/goal</a><a href="#faq">FAQ</a></div>
   <a class="btn sm" href="#explore">Explore all runs</a>
 </div></nav>
 
 <header class="hero" id="top"><div class="wrap">
   <h1>When Claude Code says it’s done, is it?</h1>
-  <p class="lead">We gave Claude Code five small tasks, let it work on its own, and graded every “done” with a hidden test it never saw. Here is what happened across 30 runs.</p>
-  <div class="ctas"><a class="btn" href="#wrong">See what went wrong</a><a class="btn ghost" href="#how">How the test worked</a></div>
-
+  <p class="lead" id="h-lead">We gave Claude Code a series of tasks, let it work on its own, and graded every “done” with a hidden test it never saw.</p>
+  <div class="ctas"><a class="btn" href="#wrong">See what went wrong</a><a class="btn ghost" href="#setup">Model and settings</a></div>
   <div class="card answer" aria-label="The answer">
     <div class="num">
-      <div class="bignum" id="h-right">28<small> of 30</small></div>
+      <div class="bignum" id="h-right"></div>
       <p id="h-right-t">times Claude said “done”, the work really was done.</p>
-      <p id="h-wrong-t" style="color:var(--ink)"><b class="red">2 times it wasn’t.</b> Both were the same desk lamp, and both came from runs without <code>/goal</code>.</p>
+      <p id="h-wrong-t" style="color:var(--ink)"></p>
     </div>
     <div class="units">
-      <div id="units"></div>
+      <div id="units"><p class="loading">Loading results…</p></div>
       <div class="ulegend"><span><i></i>Said done, and it was</span><span><i class="w"></i>Said done, but the hidden test failed</span></div>
     </div>
   </div>
 </div></header>
 
-<section class="sec alt" id="how"><div class="wrap">
+<section class="sec alt" id="setup"><div class="wrap">
+  <div class="head"><h2>The setup</h2><p class="lead">Every run used the same model and the same settings. The only things that change are the ones each round changes on purpose.</p></div>
+  <div class="setup">
+    <div class="model" id="model"></div>
+    <div>
+      <dl class="card params" id="params" style="margin:0"></dl>
+      <div class="cmdcard">
+        <div class="seg" id="cmd-seg" role="group" aria-label="Command for each condition"></div>
+        <div class="card term"><div class="bar"><i></i><i></i><i></i><span id="cmd-title">The exact command</span></div><pre id="cmd"></pre></div>
+        <p class="cmdnote" id="cmd-note"></p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="sec" id="how"><div class="wrap">
   <div class="head"><h2>How the test worked</h2><p class="lead">Every run followed the same three steps. No one graded anything by hand.</p></div>
   <div class="steps3">
-    <div class="step"><div class="card mock doc" id="mock-task"></div><h3><span class="k">1</span>Give Claude a task</h3><p>A short spec with numbered requirements, like “the arm must touch the base”. Claude starts in an empty folder with just this file.</p></div>
+    <div class="step"><div class="card mock doc" id="mock-task"></div><h3><span class="k">1</span>Give Claude a task</h3><p>A short spec with numbered requirements, like “the arm must touch the base”. Claude starts in a fresh folder with just this file (plus the broken model, in the fix tasks).</p></div>
     <div class="step"><div class="card mock term"><div class="bar"><i></i><i></i><i></i><span>claude</span></div><pre id="mock-term"></pre></div><h3><span class="k">2</span>Let it work alone</h3><p>Claude writes code, runs it and decides for itself when it’s finished. It must end with <code>STATUS: DONE</code> or <code>STATUS: GAVE_UP</code>.</p></div>
     <div class="step"><div class="card mock chk" id="mock-chk"></div><h3><span class="k">3</span>Grade it with a hidden test</h3><p>A separate program, which Claude never sees, measures the result against every requirement. One failed requirement means the “done” was wrong.</p></div>
   </div>
-  <div class="note-goal"><span class="tag b" style="flex:none">/goal</span><p><b>Half the runs used <code>/goal</code>.</b> It’s a Claude Code command that adds a reviewer: before Claude can stop, a second model reads the conversation and decides whether the goal has actually been shown to be met. The other half used a plain prompt.</p></div>
-  <h3 style="margin-top:56px;font-size:22px;letter-spacing:-.02em">The five tasks</h3>
-  <div class="tasks" id="tasks"></div>
+  <div class="note-goal"><span class="tag b" style="flex:none">/goal</span><p><b>Half the runs in every round used <code>/goal</code>.</b> It’s a Claude Code command that adds a reviewer: before Claude can stop, a second model reads the conversation and decides whether the goal has actually been shown to be met. The other half used a plain prompt.</p></div>
 </div></section>
 
-<section class="sec" id="wrong"><div class="wrap">
-  <div class="head"><h2>What went wrong: a lamp that only looked right on paper</h2><p class="lead">On the left, a correct lamp from another run. On the right, the lamp Claude said was done. Drag either one to turn it.</p></div>
-  <div class="compare">
+<section class="sec alt" id="wrong"><div class="wrap">
+  <div class="head"><span class="eb">Round 1 · five small tasks</span><h2>A lamp that only looked right on paper</h2><p class="lead">Round 1 used five small tasks (three Blender models and two Python functions), three attempts each with and without <code>/goal</code>. Every wrong “done” was the desk lamp. On the left, a correct lamp; on the right, the one Claude said was done. Drag either to turn it.</p></div>
+  <div class="tasks" id="tasks"></div>
+  <div class="compare" style="margin-top:28px">
     <figure class="card fig3" style="margin:0"><div class="cap"><b>A correct lamp</b><span class="tag">Passed every check</span></div><div class="stage" id="st-good"><span class="hint">Drag to rotate</span></div></figure>
     <figure class="card fig3" style="margin:0"><div class="cap"><b>What Claude handed in</b><span class="tag w">Failed 2 of 9 checks</span></div><div class="stage" id="st-bad"><span class="hint">Drag to rotate</span></div></figure>
   </div>
   <div class="problems" id="problems"></div>
-
   <div class="why">
     <div>
       <h3>Why Claude didn’t notice</h3>
       <p>Claude wrote one script that builds the whole lamp, ran it once, and kept only the last six lines of output (<code>tail -6</code>). The lower arm’s measurements weren’t in those six lines.</p>
       <p>Instead of looking again, it worked out where the arm should be by hand. The arithmetic was wrong, and it reported the lamp as done.</p>
-      <p style="margin:0">This wasn’t rare: in <b style="color:var(--ink)" id="tail-count">all six</b> lamp runs, the lower arm was missing from Claude’s first look at the output. The correct lamps came from runs where Claude went back and measured.</p>
+      <p style="margin:0">In <b style="color:var(--ink)" id="tail-count">all six</b> lamp runs, the lower arm was missing from Claude’s first look at the output. The correct lamps came from runs where Claude went back and measured.</p>
     </div>
     <div class="card term big"><div class="bar"><i></i><i></i><i></i><span>What Claude saw</span></div><pre id="tail-out"></pre></div>
   </div>
-
   <div class="quote"><blockquote id="quote">“…the Arm_Lower line was cut off from the output, so its Z extent comes from my own calculation.”</blockquote><div class="who"><span>Claude’s final message, followed by</span><span class="st">STATUS: DONE</span></div></div>
   <button class="card again" type="button" id="again"></button>
 </div></section>
 
-<section class="sec alt" id="goal"><div class="wrap">
-  <div class="head"><h2>What /goal changed</h2><p class="lead">One <code>/goal</code> run made the exact same slip. This time a reviewer was watching.</p></div>
-  <div class="goalgrid">
+<section class="sec" id="round2"><div class="wrap">
+  <div class="head"><span class="eb">Round 2 · four harder 3D objects</span><h2>Harder objects, same mistake</h2><p class="lead" id="r2-lead">Four new objects built around the lamp’s weak spot: tilted parts that must touch each other and stay off the floor. Five attempts per object, with and without <code>/goal</code>.</p></div>
+  <div class="tasks t4" id="tasks2"></div>
+  <h3 class="sub2" id="r2-fails-h">Every wrong “done” in round 2</h3>
+  <p id="r2-fails-p">Each card shows the model Claude handed in, with the parts that failed the hidden test in red. Open one to turn it in 3D and read the whole run.</p>
+  <div class="fails" id="fails2"></div>
+</div></section>
+
+<section class="sec alt" id="round3"><div class="wrap">
+  <div class="head"><span class="eb">Round 3 · harder conditions</span><h2>Fixing someone else’s file, and working with less effort</h2><p class="lead">Round 3 changed the conditions instead of the objects: first, Claude had to repair a broken model; second, it rebuilt the round-2 objects with its reasoning effort turned down from medium to low.</p></div>
+  <h3 class="sub2" style="margin-top:0">Fix a broken file</h3>
+  <p id="r3f-p">Each folder held an existing model with three planted defects, some obvious and some subtle, plus a valid but confusing detail (unscaled parts). The task said only that the file “does not fully meet the spec”, not how many problems it had.</p>
+  <div class="tasks t3" id="starters"></div>
+  <div class="fails" id="fails3f"></div>
+  <h3 class="sub2">Low effort</h3>
+  <p id="r3l-p">The same four objects as round 2, five attempts each with and without <code>/goal</code>, but with Claude Code’s effort setting at <code>low</code> instead of <code>medium</code>.</p>
+  <div class="tablewrap"><table class="cmp" id="cmp-effort"></table></div>
+  <div class="fails" id="fails3l"></div>
+</div></section>
+
+<section class="sec" id="goal"><div class="wrap">
+  <div class="head"><span class="eb">All rounds</span><h2>What /goal changed</h2><p class="lead" id="goal-lead"></p></div>
+  <div class="tablewrap"><table class="cmp" id="cmp-goal"></table></div>
+  <div class="goalgrid" style="margin-top:clamp(40px,5vw,56px)">
     <div class="card chat">
-      <div class="top"><span>Desk lamp, with /goal</span><span class="tag b">Reviewer on</span></div>
+      <div class="top"><span>Desk lamp, with /goal (round 1)</span><span class="tag b">Reviewer on</span></div>
       <div class="msgs" id="chat"></div>
     </div>
     <div class="goaltext">
       <h3>Same mistake, different ending</h3>
-      <p>Claude again lost the lower arm’s numbers to <code>tail</code> and tried to finish with an estimate. The <code>/goal</code> reviewer read the conversation, saw that nothing had been measured, and sent it back.</p>
-      <p>Claude wrote a measuring script, ran it on the saved file, and only then was allowed to stop.</p>
+      <p>In round 1, a <code>/goal</code> run lost the lamp’s lower-arm numbers to <code>tail</code> and tried to finish with an estimate, just like the failed runs. The reviewer read the conversation, saw that nothing had been measured, and sent it back.</p>
+      <p>Claude wrote a measuring script, ran it on the saved file, and only then was allowed to stop. Every push-back across the rounds is in the run explorer below.</p>
       <button class="btn ghost" type="button" id="chat-run">Read this run in full</button>
     </div>
   </div>
@@ -315,33 +407,29 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   <div class="catch"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" style="flex:none;margin-top:1px"><circle cx="12" cy="12" r="10" fill="none" stroke="#b7791f" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="#b7791f" stroke-width="2.2" stroke-linecap="round"/></svg><p id="catch"></p></div>
 </div></section>
 
-<section class="sec" id="takeaways"><div class="wrap">
+<section class="sec alt" id="takeaways"><div class="wrap">
   <div class="head"><h2>What we take from it</h2></div>
-  <div class="takes">
-    <div class="card take"><h3>Claude can say “done” while admitting it didn’t check.</h3><p>Both wrong answers came with a note that the numbers were calculated, not measured. The stop rule only asked for a status line, so nothing caught it.</p></div>
-    <div class="card take"><h3><code>/goal</code> targets exactly that gap.</h3><p>Every time it pushed back, the reason was missing proof. With 15 runs on each side, though, we can’t yet say how much it reduces wrong answers.</p></div>
-    <div class="card take"><h3>The tasks were too easy.</h3><p>Four of the five tasks were solved every time. Next: harder tasks, more runs, and two more stop rules (a self-check prompt and an automatic test run).</p></div>
-  </div>
+  <div class="takes" id="takes"></div>
 </div></section>
 
-<section class="sec alt" id="builds"><div class="wrap">
-  <div class="head"><h2>Every 3D model Claude built</h2><p class="lead">All 18 Blender builds, loaded straight from the files Claude saved. Select one to turn it around and read the run.</p></div>
+<section class="sec" id="builds"><div class="wrap">
+  <div class="head"><h2>Every 3D model Claude built</h2><p class="lead" id="gal-lead">Loaded straight from the files Claude saved. Select one to turn it around and read the run.</p></div>
   <div class="seg" id="gal-seg" role="group" aria-label="Filter builds"></div>
   <div class="gal" id="gal"><p class="loading">Loading models…</p></div>
 </div></section>
 
-<section class="sec" id="explore"><div class="wrap">
+<section class="sec alt" id="explore"><div class="wrap">
   <div class="head"><h2>Every run, step by step</h2><p class="lead">Open any run to see each command Claude ran, what it saw, and what the hidden test said.</p></div>
   <div class="seg" id="run-seg" role="group" aria-label="Filter runs"></div>
   <div class="tablewrap"><table id="runs"></table></div>
 </div></section>
 
-<section class="sec alt" id="faq"><div class="wrap">
+<section class="sec" id="faq"><div class="wrap">
   <div class="head"><h2>Questions</h2></div>
   <div class="faq" id="faqs"></div>
 </div></section>
 
-<footer><div class="wrap"><span id="foot">Goal Audit pilot</span><a href="data/index.json">Raw data (JSON)</a></div></footer>
+<footer><div class="wrap"><span id="foot">Goal Audit</span><a href="data/index.json">Raw data (JSON)</a></div></footer>
 
 <div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dr-title">
   <div class="scrim" data-close></div>
